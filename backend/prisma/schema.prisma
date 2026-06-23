@@ -1,0 +1,197 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  FACILITATOR
+  STUDENT
+}
+
+enum BatchStatus {
+  UPCOMING
+  OPEN
+  ACTIVE
+  COMPLETED
+  ARCHIVED
+}
+
+enum OfferingStatus {
+  upcoming
+  open_for_registration
+  in_progress
+  completed
+  cancelled
+  full
+}
+
+enum RegistrationStatus {
+  active
+  dropped
+  completed
+}
+
+enum AttendanceStatus {
+  present
+  absent
+  late
+}
+
+enum AttendanceSessionStatus {
+  open
+  closed
+}
+
+model User {
+  id             String           @id @default(uuid())
+  name           String
+  email          String?          @unique
+  matricNumber   String?          @unique
+  phone          String?
+  specialization String?
+  passwordHash   String
+  role           Role
+  isActive       Boolean          @default(true)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  offerings      CourseOffering[] @relation("FacilitatorOfferings")
+  registrations  Registration[]   @relation("StudentRegistrations")
+  attendance     AttendanceRecord[] @relation("StudentAttendance")
+  openedSessions AttendanceSession[] @relation("AttendanceOpenedBy")
+  scores         Score[]          @relation("StudentScores")
+}
+
+model Course {
+  id          String           @id @default(uuid())
+  name        String           @unique
+  description String
+  category    String
+  isActive    Boolean          @default(true)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  offerings   CourseOffering[]
+}
+
+model Batch {
+  id                 String           @id @default(uuid())
+  name               String
+  startDate          DateTime
+  endDate            DateTime
+  registrationOpens  DateTime
+  registrationCloses DateTime
+  status             BatchStatus      @default(UPCOMING)
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  offerings          CourseOffering[]
+}
+
+model CourseOffering {
+  id                   String              @id @default(uuid())
+  courseId             String
+  batchId              String
+  facilitatorId        String?
+  schedule             String
+  venue                String
+  startDate            DateTime
+  endDate              DateTime
+  capacity             Int?
+  enrolledCount        Int                 @default(0)
+  status               OfferingStatus      @default(upcoming)
+  activeAttendanceCode String?
+  currentSessionTime   DateTime?
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+
+  course               Course              @relation(fields: [courseId], references: [id])
+  batch                Batch               @relation(fields: [batchId], references: [id])
+  facilitator          User?               @relation("FacilitatorOfferings", fields: [facilitatorId], references: [id])
+  registrations        Registration[]
+  attendanceSessions   AttendanceSession[]
+  attendanceRecords    AttendanceRecord[]
+  scores               Score[]
+
+  @@index([batchId, status])
+  @@index([facilitatorId])
+}
+
+model Registration {
+  id         String             @id @default(uuid())
+  studentId  String
+  offeringId String
+  status     RegistrationStatus @default(active)
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+
+  student    User               @relation("StudentRegistrations", fields: [studentId], references: [id])
+  offering   CourseOffering     @relation(fields: [offeringId], references: [id])
+
+  @@unique([studentId, offeringId])
+  @@index([offeringId, status])
+}
+
+model AttendanceSession {
+  id         String                  @id @default(uuid())
+  offeringId String
+  code       String
+  openedById String
+  startsAt   DateTime                @default(now())
+  expiresAt  DateTime
+  status     AttendanceSessionStatus @default(open)
+  createdAt  DateTime                @default(now())
+  updatedAt  DateTime                @updatedAt
+
+  offering   CourseOffering          @relation(fields: [offeringId], references: [id])
+  openedBy   User                    @relation("AttendanceOpenedBy", fields: [openedById], references: [id])
+  records    AttendanceRecord[]
+
+  @@index([offeringId, status])
+  @@index([code])
+}
+
+model AttendanceRecord {
+  id         String           @id @default(uuid())
+  studentId  String
+  offeringId String
+  sessionId  String?
+  sessionDate DateTime        @default(now())
+  status     AttendanceStatus @default(present)
+  markedAt   DateTime         @default(now())
+  markedBy   String
+  codeUsed   String?
+  createdAt  DateTime         @default(now())
+
+  student    User             @relation("StudentAttendance", fields: [studentId], references: [id])
+  offering   CourseOffering   @relation(fields: [offeringId], references: [id])
+  session    AttendanceSession? @relation(fields: [sessionId], references: [id])
+
+  @@unique([studentId, sessionId])
+  @@index([studentId])
+  @@index([offeringId])
+}
+
+model Score {
+  id         String         @id @default(uuid())
+  studentId  String
+  offeringId String
+  practical  Int?
+  theory     Int?
+  test       Int?
+  total      Int?
+  published  Boolean        @default(false)
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+
+  student    User           @relation("StudentScores", fields: [studentId], references: [id])
+  offering   CourseOffering @relation(fields: [offeringId], references: [id])
+
+  @@unique([studentId, offeringId])
+  @@index([offeringId, published])
+}
