@@ -220,14 +220,15 @@ export function Navbar() {
               to { transform: translateX(0); }
             }
             .animate-drawer-slide-in {
+              transform: translateX(-100%);
               animation: drawerSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
             }
           `}</style>
           <div
-            className="fixed top-16 left-2/3 right-0 bottom-0 bg-black/20 backdrop-blur-sm z-40 lg:hidden"
+            className="fixed top-16 inset-x-0 bottom-0 bg-black/20 backdrop-blur-sm z-40 lg:hidden"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="fixed left-0 top-0 bottom-0 w-2/3 bg-white border-r border-gray-100 shadow-2xl z-50 lg:hidden flex flex-col animate-drawer-slide-in">
+          <aside className="fixed left-0 top-0 bottom-0 w-2/3 bg-white border-r border-gray-100 shadow-2xl z-50 lg:hidden flex flex-col animate-drawer-slide-in" style={{ isolation: 'isolate' }}>
             {/* Drawer Header with Logo and Close Button */}
             <div className="h-16 border-b border-gray-100 flex items-center justify-between px-4 flex-shrink-0">
               <Link to="/" onClick={() => setMobileOpen(false)}>
