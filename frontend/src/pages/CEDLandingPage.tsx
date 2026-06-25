@@ -52,12 +52,12 @@ const TESTIMONIALS = [
 ];
 
 const MILESTONES = [
-  { year: '2018', label: 'CED Founded', desc: 'Centre established at University of Abuja' },
-  { year: '2019', label: 'First Cohort', desc: '120 students trained in inaugural batch' },
-  { year: '2021', label: 'National Award', desc: 'Best Entrepreneurship Centre — NUC' },
+  { year: '2008', label: 'CED Founded', desc: 'Centre established at University of Abuja' },
+  { year: '2009', label: 'First Cohort', desc: '120 students trained in inaugural batch' },
+  { year: '2019', label: 'University Award', desc: 'Best Entrepreneurship Centre — NUC' },
   { year: '2023', label: '2,000+ Alumni', desc: 'Milestone reached across all programmes' },
   { year: '2025', label: '25 Skills', desc: 'Full vocational catalogue launched' },
-  { year: '2026', label: '3,000+ Trained', desc: 'And counting…' },
+  { year: '2026', label: '3,000+ Trained', desc: 'And counting..' },
 ];
 
 // ============================================
@@ -149,6 +149,18 @@ const GlobalStyles = () => (
       .skills-track { animation: none; }
       * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
+
+    @media (max-width: 768px) {
+      .ced-hero-actions {
+        flex-direction: column !important;
+        gap: 12px !important;
+      }
+      .ced-hero-btn {
+        width: 100% !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+      }
+    }
   `}</style>
 );
 
@@ -204,7 +216,7 @@ const Navbar: React.FC = () => {
             </div>
           </a>
 
-          <div className="ced-desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+          <div className="ced-desktop-nav" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, margin: '0 24px' }}>
             {links.map((l) => (
               <a key={l} href={`#${l.toLowerCase()}`} style={{
                 textDecoration: 'none', color: scrolled ? '#444' : 'rgba(255,255,255,0.88)',
@@ -217,19 +229,20 @@ const Navbar: React.FC = () => {
                 {l}
               </a>
             ))}
-            <a href="#register" style={{
-              marginLeft: 8,
-              background: `linear-gradient(135deg, ${GOLD}, #c9a030)`,
-              color: '#1a1a1a', padding: '9px 22px', borderRadius: 8,
-              fontWeight: 700, fontSize: 13, textDecoration: 'none',
-              transition: 'all 0.2s', display: 'inline-block',
-            }}
-            onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-1px)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 6px 20px rgba(212,175,55,0.35)'; }}
-            onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(0)'; (e.currentTarget as HTMLElement).style.boxShadow = 'none'; }}
-            >
-              Register Now
-            </a>
           </div>
+
+          <a href="#register" className="ced-desktop-register" style={{
+            marginLeft: 8,
+            background: `linear-gradient(135deg, ${GOLD}, #c9a030)`,
+            color: '#1a1a1a', padding: '9px 22px', borderRadius: 8,
+            fontWeight: 700, fontSize: 13, textDecoration: 'none',
+            transition: 'all 0.2s', display: 'inline-block',
+          }}
+          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-1px)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 6px 20px rgba(212,175,55,0.35)'; }}
+          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(0)'; (e.currentTarget as HTMLElement).style.boxShadow = 'none'; }}
+          >
+            Register Now
+          </a>
 
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -276,6 +289,7 @@ const Navbar: React.FC = () => {
         @media (max-width: 768px) {
           .ced-desktop-nav { display: none !important; }
           .ced-hamburger { display: flex !important; }
+          .ced-desktop-register { display: none !important; }
         }
       `}</style>
     </>
@@ -350,12 +364,12 @@ const HeroSection: React.FC = () => {
             where ambition meets real-world training.
           </p>
 
-          <div style={{
+          <div className="ced-hero-actions" style={{
             display: 'flex', gap: 14, flexWrap: 'wrap',
             opacity: loaded ? 1 : 0, animation: loaded ? 'fadeUp 0.75s ease forwards 0.46s' : 'none',
           }}>
             {/* Primary button */}
-            <a href="#skills" style={{
+            <a href="#skills" className="ced-hero-btn" style={{
               background: `linear-gradient(135deg, ${GOLD}, #c9a030)`,
               color: '#1a1a1a', padding: '14px 32px', borderRadius: 8,
               fontWeight: 700, fontSize: 15, textDecoration: 'none',
@@ -370,7 +384,7 @@ const HeroSection: React.FC = () => {
             </a>
 
             {/* Secondary button */}
-            <a href="#register" style={{
+            <a href="#register" className="ced-hero-btn" style={{
               background: 'transparent', color: 'white',
               padding: '14px 32px', borderRadius: 8, fontWeight: 600, fontSize: 15,
               textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8,
@@ -683,19 +697,53 @@ const StorySection: React.FC = () => {
 
 const SkillsSection: React.FC = () => {
   const { ref, isInView } = useInView(0.05);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const totalVisible = 3; // cards visible at once on desktop
-  const maxIndex = SKILLS.length - totalVisible;
+  const CARD_WIDTH = 320;
+  const GAP = 24;
+  const CARD_STEP = CARD_WIDTH + GAP;
 
+  // Duplicate for infinite effect
+  const infiniteSkills = [...SKILLS, ...SKILLS];
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [animated, setAnimated] = useState(true);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const totalVisible = 3;
+  const loopPoint = SKILLS.length; // reset threshold
+
+  // Auto-advance every 3s
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveIndex(prev => (prev >= maxIndex ? 0 : prev + 1));
-    }, 5000);
+      setActiveIndex(prev => prev + 1);
+    }, 3000);
     return () => clearInterval(interval);
-  }, [maxIndex]);
+  }, []);
 
-  const prev = () => setActiveIndex(i => (i <= 0 ? maxIndex : i - 1));
-  const next = () => setActiveIndex(i => (i >= maxIndex ? 0 : i + 1));
+  // When we hit the duplicate set, silently reset to real set
+  useEffect(() => {
+    if (activeIndex >= loopPoint) {
+      // Wait for transition to finish, then snap back without animation
+      const timeout = setTimeout(() => {
+        setAnimated(false);
+        setActiveIndex(activeIndex - loopPoint);
+      }, 620);
+      return () => clearTimeout(timeout);
+    }
+  }, [activeIndex, loopPoint]);
+
+  // Re-enable animation after silent reset
+  useEffect(() => {
+    if (!animated) {
+      const timeout = setTimeout(() => setAnimated(true), 50);
+      return () => clearTimeout(timeout);
+    }
+  }, [animated]);
+
+  const prev = () => setActiveIndex(i => (i <= 0 ? loopPoint - 1 : i - 1));
+  const next = () => setActiveIndex(i => i + 1);
+
+  const dotIndex = activeIndex % SKILLS.length;
+  const maxDots = SKILLS.length - totalVisible + 1;
 
   return (
     <section id="programs" ref={ref} style={{ padding: '96px 0', background: '#fff', overflow: 'hidden' }}>
@@ -718,7 +766,7 @@ const SkillsSection: React.FC = () => {
             </p>
           </div>
 
-          {/* Prev / Next buttons */}
+          {/* Prev / Next */}
           <div style={{ display: 'flex', gap: 10, alignSelf: 'flex-end', paddingBottom: 4 }}>
             <button onClick={prev} style={{
               width: 44, height: 44, borderRadius: 8, border: '1.5px solid #e0e0e0',
@@ -747,23 +795,28 @@ const SkillsSection: React.FC = () => {
 
         {/* Slider viewport */}
         <div style={{ overflow: 'hidden', position: 'relative' }}>
-          <div style={{
-            display: 'flex', gap: 24,
-            transform: `translateX(calc(-${activeIndex} * (344px + 24px)))`,
-            transition: 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)',
-            willChange: 'transform',
-          }}>
-            {SKILLS.map((skill, i) => (
+          <div
+            ref={trackRef}
+            style={{
+              display: 'flex',
+              gap: GAP,
+              // Mobile: offset so card is centered (32px side padding assumed)
+              transform: `translateX(calc(-${activeIndex} * ${CARD_STEP}px))`,
+              transition: animated ? 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)' : 'none',
+              willChange: 'transform',
+            }}
+          >
+            {infiniteSkills.map((skill, i) => (
               <div
-                key={skill.name}
+                key={`${skill.name}-${i}`}
                 className="card-hover"
                 style={{
-                  minWidth: 320, flex: '0 0 320px',
+                  minWidth: CARD_WIDTH, flex: `0 0 ${CARD_WIDTH}px`,
                   borderRadius: 14, overflow: 'hidden',
                   background: 'white', border: '1px solid rgba(0,0,0,0.07)',
                   boxShadow: '0 2px 16px rgba(0,0,0,0.05)',
                   opacity: isInView ? 1 : 0,
-                  animation: isInView ? `fadeUp 0.55s ease forwards ${i * 0.07}s` : 'none',
+                  animation: isInView ? `fadeUp 0.55s ease forwards ${(i % SKILLS.length) * 0.07}s` : 'none',
                 }}
               >
                 <div style={{ position: 'relative', height: 220, overflow: 'hidden', background: '#e8f5e9' }}>
@@ -796,7 +849,6 @@ const SkillsSection: React.FC = () => {
                   onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = '1'; }}
                   >
                     Enroll Now
-                    {/* <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg> */}
                   </a>
                 </div>
               </div>
@@ -806,11 +858,11 @@ const SkillsSection: React.FC = () => {
 
         {/* Dot indicators */}
         <div style={{ display: 'flex', gap: 7, justifyContent: 'center', marginTop: 32 }}>
-          {Array.from({ length: maxIndex + 1 }).map((_, i) => (
+          {Array.from({ length: maxDots }).map((_, i) => (
             <button key={i} onClick={() => setActiveIndex(i)} style={{
-              width: i === activeIndex ? 24 : 8,
+              width: i === dotIndex ? 24 : 8,
               height: 8, borderRadius: 4, border: 'none', cursor: 'pointer', padding: 0,
-              background: i === activeIndex ? PRIMARY : '#e0e0e0',
+              background: i === dotIndex ? PRIMARY : '#e0e0e0',
               transition: 'all 0.3s ease',
             }} />
           ))}
@@ -835,12 +887,13 @@ const SkillsSection: React.FC = () => {
 
       <style>{`
         @media (max-width: 1024px) {
-          /* Show 2 cards */
-          .skills-slider-track > div { min-width: calc(50% - 12px) !important; flex: 0 0 calc(50% - 12px) !important; }
+          /* 2 cards visible */
         }
         @media (max-width: 640px) {
-          /* Show 1 card */
-          .skills-slider-track > div { min-width: 100% !important; flex: 0 0 100% !important; }
+          /* Center single card: indent by (viewport - card) / 2 */
+          #programs .skills-track {
+            padding-left: calc((100vw - 320px) / 2) !important;
+          }
         }
       `}</style>
     </section>
@@ -978,11 +1031,32 @@ const GallerySection: React.FC = () => {
       )}
 
       <style>{`
-        @media (max-width: 768px) {
-          .ced-gallery-grid { grid-template-columns: repeat(2, 1fr) !important; grid-auto-rows: 140px !important; }
-          .ced-gallery-grid > div { grid-column: span 1 !important; grid-row: span 1 !important; }
-        }
-      `}</style>
+  @media (max-width: 768px) {
+    .ced-gallery-grid { grid-template-columns: repeat(2, 1fr) !important; grid-auto-rows: 140px !important; }
+    .ced-gallery-grid > div { grid-column: span 1 !important; grid-row: span 1 !important; }
+  }
+`}</style>
+
+// AFTER
+<style>{`
+  @media (max-width: 768px) {
+    .ced-gallery-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+      grid-auto-rows: 130px !important;
+    }
+    .ced-gallery-grid > div {
+      grid-column: span 1 !important;
+      grid-row: span 1 !important;
+    }
+    /* Cards 0, 3, 6 go full-width and tall — same logic as desktop wide cards */
+    .ced-gallery-grid > div:nth-child(1),
+    .ced-gallery-grid > div:nth-child(4),
+    .ced-gallery-grid > div:nth-child(7) {
+      grid-column: span 2 !important;
+      grid-row: span 2 !important;
+    }
+  }
+`}</style>
     </section>
   );
 };
