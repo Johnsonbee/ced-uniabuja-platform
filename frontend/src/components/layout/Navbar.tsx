@@ -127,7 +127,7 @@ export function Navbar() {
           <div className="relative">
             <button
               onClick={() => setProfileOpen(!profileOpen)}
-              className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-gray-100 transition-colors"
+              className="flex items-center gap-1 p-1.5 rounded-lg hover:bg-gray-100 transition-colors"
             >
               <div className="w-8 h-8 bg-ced-100 rounded-full flex items-center justify-center">
                 <User className="w-4 h-4 text-ced-700" />
@@ -136,7 +136,7 @@ export function Navbar() {
                 <p className="text-sm font-medium text-gray-900 leading-tight">{user?.name}</p>
                 <p className="text-xs text-gray-500">{user?.role}</p>
               </div>
-              <ChevronDown className="w-4 h-4 text-gray-400 hidden md:block" />
+              <ChevronDown className="w-4 h-4 text-gray-400" />
             </button>
 
             {profileOpen && (
