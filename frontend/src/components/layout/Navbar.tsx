@@ -63,8 +63,16 @@ export function Navbar() {
   const filteredNavItems = navItems.filter((item) => hasRole(item.roles[0]))
 
   const handleLogout = async () => {
+    const confirm = window.confirm('Are you sure you want to sign out?')
+    if (!confirm) return
     await logout()
     navigate('/login')
+  }
+
+  const getDashboardHomePath = () => {
+    if (user?.role === 'ADMIN') return '/admin/dashboard'
+    if (user?.role === 'FACILITATOR') return '/facilitator/dashboard'
+    return '/student/dashboard'
   }
 
   // Group nav items by section
@@ -103,7 +111,7 @@ export function Navbar() {
         </div>
 
         {/* Logo */}
-        <Link to="/" className="ml-2 lg:ml-0">
+        <Link to={getDashboardHomePath()} className="ml-2 lg:ml-0">
           <Logo size="md" textClassName="hidden sm:block" />
         </Link>
 
@@ -231,7 +239,7 @@ export function Navbar() {
           <aside className="fixed left-0 top-0 bottom-0 w-2/3 bg-white border-r border-gray-100 shadow-2xl z-50 lg:hidden flex flex-col animate-drawer-slide-in" style={{ isolation: 'isolate' }}>
             {/* Drawer Header with Logo and Close Button */}
             <div className="h-16 border-b border-gray-100 flex items-center justify-between px-4 flex-shrink-0">
-              <Link to="/" onClick={() => setMobileOpen(false)}>
+              <Link to={getDashboardHomePath()} onClick={() => setMobileOpen(false)}>
                 <Logo size="md" />
               </Link>
               <button
