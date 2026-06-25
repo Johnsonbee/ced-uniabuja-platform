@@ -3,12 +3,12 @@ import { Input } from '@/components/ui/Input'
 
 interface ScoreEntryRowProps {
   student: any
-  score: { practical: string; theory: string; test: string }
-  onChange: (field: 'practical' | 'theory' | 'test', value: string) => void
+  score: { project: string; assessment: string; attendance: string }
+  onChange: (field: 'project' | 'assessment' | 'attendance', value: string) => void
 }
 
 export function ScoreEntryRow({ student, score, onChange }: ScoreEntryRowProps) {
-  const total = (parseInt(score.practical) || 0) + (parseInt(score.theory) || 0) + (parseInt(score.test) || 0)
+  const total = (parseInt(score.project) || 0) + (parseInt(score.assessment) || 0) + (parseInt(score.attendance) || 0)
 
   return (
     <tr className="bg-white hover:bg-gray-50/50 transition-colors">
@@ -30,8 +30,8 @@ export function ScoreEntryRow({ student, score, onChange }: ScoreEntryRowProps) 
           type="number"
           min="0"
           max="100"
-          value={score.practical}
-          onChange={(e) => onChange('practical', e.target.value)}
+          value={score.project}
+          onChange={(e) => onChange('project', e.target.value)}
           className="w-20 text-center mx-auto"
         />
       </td>
@@ -40,8 +40,8 @@ export function ScoreEntryRow({ student, score, onChange }: ScoreEntryRowProps) 
           type="number"
           min="0"
           max="100"
-          value={score.theory}
-          onChange={(e) => onChange('theory', e.target.value)}
+          value={score.assessment}
+          onChange={(e) => onChange('assessment', e.target.value)}
           className="w-20 text-center mx-auto"
         />
       </td>
@@ -50,8 +50,8 @@ export function ScoreEntryRow({ student, score, onChange }: ScoreEntryRowProps) 
           type="number"
           min="0"
           max="100"
-          value={score.test}
-          onChange={(e) => onChange('test', e.target.value)}
+          value={score.attendance}
+          onChange={(e) => onChange('attendance', e.target.value)}
           className="w-20 text-center mx-auto"
         />
       </td>

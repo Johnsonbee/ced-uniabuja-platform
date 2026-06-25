@@ -14,17 +14,17 @@ export function AdminScores() {
   const [batchFilter, setBatchFilter] = useState('')
   const [offeringFilter, setOfferingFilter] = useState('')
 
-  const { data: scores, isLoading } = useApiQuery(
+  const { data: scores, isLoading: scoresLoading } = useApiQuery(
     ['admin', 'scores'],
     () => api.getAdminScores()
   )
 
-  const { data: batches } = useApiQuery(
+  const { data: batches, isLoading: batchesLoading } = useApiQuery(
     ['admin', 'batches'],
     () => api.getBatches()
   )
 
-  const { data: offerings } = useApiQuery(
+  const { data: offerings, isLoading: offeringsLoading } = useApiQuery(
     ['admin', 'offerings'],
     () => api.getOfferings()
   )
@@ -39,6 +39,8 @@ export function AdminScores() {
   const avgScore = publishedScores.length
     ? Math.round(publishedScores.reduce((sum: number, s: any) => sum + (s.total || 0), 0) / publishedScores.length)
     : 0
+
+  const isLoading = scoresLoading || batchesLoading || offeringsLoading
 
   if (isLoading) {
     return <LoadingSpinner fullScreen text="Loading scores..." />
@@ -132,9 +134,9 @@ export function AdminScores() {
                   <TableHead>Student</TableHead>
                   <TableHead>Course</TableHead>
                   <TableHead>Batch</TableHead>
-                  <TableHead className="text-center">Practical</TableHead>
-                  <TableHead className="text-center">Theory</TableHead>
-                  <TableHead className="text-center">Test</TableHead>
+                  <TableHead className="text-center">Project</TableHead>
+                  <TableHead className="text-center">Assessment</TableHead>
+                  <TableHead className="text-center">Attendance</TableHead>
                   <TableHead className="text-center">Total</TableHead>
                   <TableHead>Status</TableHead>
                 </TableRow>
@@ -154,9 +156,9 @@ export function AdminScores() {
                     </TableCell>
                     <TableCell>{score.offering?.course?.name}</TableCell>
                     <TableCell>{score.offering?.batch?.name}</TableCell>
-                    <TableCell className="text-center">{score.practical || 0}</TableCell>
-                    <TableCell className="text-center">{score.theory || 0}</TableCell>
-                    <TableCell className="text-center">{score.test || 0}</TableCell>
+                    <TableCell className="text-center">{score.project || 0}</TableCell>
+                    <TableCell className="text-center">{score.assessment || 0}</TableCell>
+                    <TableCell className="text-center">{score.attendance || 0}</TableCell>
                     <TableCell className="text-center">
                       <span className={`font-bold ${
                         (score.total || 0) >= 70 ? 'text-emerald-600' : 

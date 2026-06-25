@@ -181,9 +181,9 @@ model Score {
   id         String         @id @default(uuid())
   studentId  String
   offeringId String
-  practical  Int?
-  theory     Int?
-  test       Int?
+  project    Int?
+  assessment Int?
+  attendance Int?
   total      Int?
   published  Boolean        @default(false)
   createdAt  DateTime       @default(now())

@@ -28,16 +28,16 @@ export function ScoreBreakdown({ score }: ScoreBreakdownProps) {
       {score.published ? (
         <div className="grid grid-cols-4 gap-3">
           <div className="text-center p-3 bg-ced-50 rounded-lg">
-            <p className="text-lg font-bold text-ced-700">{score.practical || 0}</p>
-            <p className="text-xs text-ced-600">Practical</p>
+            <p className="text-lg font-bold text-ced-700">{score.project || 0}</p>
+            <p className="text-xs text-ced-600">Project</p>
           </div>
           <div className="text-center p-3 bg-emerald-50 rounded-lg">
-            <p className="text-lg font-bold text-emerald-700">{score.theory || 0}</p>
-            <p className="text-xs text-emerald-600">Theory</p>
+            <p className="text-lg font-bold text-emerald-700">{score.assessment || 0}</p>
+            <p className="text-xs text-emerald-600">Assessment</p>
           </div>
           <div className="text-center p-3 bg-amber-50 rounded-lg">
-            <p className="text-lg font-bold text-amber-700">{score.test || 0}</p>
-            <p className="text-xs text-amber-600">Test</p>
+            <p className="text-lg font-bold text-amber-700">{score.attendance || 0}</p>
+            <p className="text-xs text-amber-600">Attendance</p>
           </div>
           <div className="text-center p-3 bg-gray-900 rounded-lg">
             <p className="text-lg font-bold text-white">{score.total || 0}</p>

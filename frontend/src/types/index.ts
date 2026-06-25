@@ -81,9 +81,9 @@ export interface Score {
   id: string;
   studentId: string;
   offeringId: string;
-  practical: number | null;
-  theory: number | null;
-  test: number | null;
+  project: number | null;
+  assessment: number | null;
+  attendance: number | null;
   total: number | null;
   published: boolean;
   createdAt: string;

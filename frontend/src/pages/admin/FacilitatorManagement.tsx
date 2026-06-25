@@ -24,12 +24,12 @@ export function FacilitatorManagement() {
     password: '',
   })
 
-  const { data: facilitators, isLoading } = useApiQuery(
+  const { data: facilitators, isLoading: facilitatorsLoading } = useApiQuery(
     ['admin', 'facilitators'],
     () => api.getFacilitators()
   )
 
-  const { data: courses } = useApiQuery(
+  const { data: courses, isLoading: coursesLoading } = useApiQuery(
     ['admin', 'courses'],
     () => api.getCourses()
   )
@@ -61,6 +61,8 @@ export function FacilitatorManagement() {
       toast.error(err.response?.data?.message || 'Failed to create facilitator')
     }
   }
+
+  const isLoading = facilitatorsLoading || coursesLoading
 
   if (isLoading) {
     return <LoadingSpinner fullScreen text="Loading facilitators..." />

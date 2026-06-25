@@ -26,7 +26,7 @@ export function StudentDashboard() {
 
   const { data: registrations, isLoading: regLoading } = useApiQuery(
     ['student', 'registrations'],
-    () => api.getStudentCourses()
+    () => api.getStudentRegistrations()
   )
 
   const { data: attendance, isLoading: attLoading } = useApiQuery(
@@ -159,7 +159,7 @@ export function StudentDashboard() {
                       <div>
                         <p className="text-sm font-medium text-gray-900">{score.offering?.course?.name}</p>
                         <p className="text-xs text-gray-500">
-                          P: {score.practical || 0} | T: {score.theory || 0} | Test: {score.test || 0}
+                          Proj: {score.project || 0} | Asmt: {score.assessment || 0} | Attd: {score.attendance || 0}
                         </p>
                       </div>
                       <div className="text-right">

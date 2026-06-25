@@ -18,12 +18,12 @@ const SKILLS = [
 ];
 
 const FACILITATORS = [
-  { name: 'Dr. Chioma Nwosu', title: 'Fashion Design Facilitator', bio: 'Owns a fashion house in Wuse and has mentored 300+ students since 2019.', quote: 'I love seeing students launch their own labels.', img: 'facilitator_chioma_nwosu.png' },
-  { name: 'Engr. Ibrahim Musa', title: 'Web Development Lead', bio: 'Full-stack engineer with 12 years building fintech platforms across Africa.', quote: 'Code is the new literacy. Every student should speak it.', img: 'facilitator_ibrahim_musa.png' },
-  { name: 'Mrs. Amina Bello', title: 'Baking & Pastry Expert', bio: "Trained at Le Cordon Bleu Paris. Runs Abuja's top artisan bakery.", quote: 'The smell of fresh bread is the smell of possibility.', img: 'facilitator_amina_bello.png' },
-  { name: 'Mr. David Okafor', title: 'Data Analytics Instructor', bio: 'Former data scientist at Flutterwave. Specializes in Python and visualization.', quote: 'Data tells stories. I teach students to read them.', img: 'facilitator_david_okafor.png' },
-  { name: 'Ms. Fatima Yusuf', title: 'Graphic Design Mentor', bio: 'Brand designer for 50+ Nigerian startups. Adobe Certified Expert.', quote: 'Design is thinking made visual.', img: 'facilitator_fatima_yusuf.png' },
-  { name: 'Dr. James Adeyemi', title: 'Centre Director', bio: 'PhD in Entrepreneurship Education. Founded CED in 2018.', quote: 'We turn ambition into ability.', img: 'director_james_adeyemi.png' },
+  { name: 'Adams Peace', title: 'Baking & Pastry Expert', bio: 'Specializes in artisan bread and pastry techniques.', quote: 'The smell of fresh bread is the smell of possibilitxy.', img: 'facilitator_chioma_nwosu.png' },
+  { name: 'Engr. Ibrahim Musa', title: 'Software Designer', bio: 'Specializes in software design and development.', quote: 'The future of technology is in the hands of those who can design it.', img: 'facilitator_ibrahim_musa.png' },
+  { name: 'Timothy', title: 'Fashion & Design', bio: "Passionate about sustainable fashion and ethical design practices.", quote: 'Sustainability is not a trend; it\'s a responsibility.', img: 'facilitator_amina_bello.png' },
+  { name: 'Dr. Simeon Okonkwo', title: 'Web Development', bio: 'Specializes in web development and user experience design.', quote: 'All code is poetry, but good code is poetry that works.', img: 'facilitator_david_okafor.png' },
+  { name: 'Boluwatife Elijah', title: 'Graphic Design Mentor', bio: 'Brand designer for 50+ Nigerian startups. Adobe Certified Expert.', quote: 'Design is thinking made visual.', img: 'facilitator_fatima_yusuf.png' },
+  { name: 'Dr. Adeniran Lateef Ariyo', title: 'Centre Director', bio: 'PhD in Entrepreneurship Education.', quote: 'We turn ambition into ability.', img: 'director_james_adeyemi.png' },
 ];
 
 const GALLERY = [
@@ -318,7 +318,7 @@ const HeroSection: React.FC = () => {
       <div style={{ position: 'relative', zIndex: 2, maxWidth: 1320, margin: '0 auto', padding: '0 24px', width: '100%' }}>
         <div style={{ maxWidth: 660, paddingTop: 100, paddingBottom: 120 }}>
 
-          <div style={{
+          {/* <div style={{
             display: 'inline-flex', alignItems: 'center', gap: 8,
             border: '1px solid rgba(212,175,55,0.35)', background: 'rgba(212,175,55,0.1)',
             padding: '7px 18px', borderRadius: 6, marginBottom: 36,
@@ -328,7 +328,7 @@ const HeroSection: React.FC = () => {
             <span style={{ color: GOLD, fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase' }}>
               Centre for Entrepreneurship Development
             </span>
-          </div>
+          </div> */}
 
           <h1 style={{
             fontFamily: "'Playfair Display', serif",
@@ -336,9 +336,9 @@ const HeroSection: React.FC = () => {
             fontWeight: 700, color: 'white', lineHeight: 1.08, marginBottom: 22,
             opacity: loaded ? 1 : 0, animation: loaded ? 'fadeUp 0.75s ease forwards 0.18s' : 'none',
           }}>
-            Don&apos;t just graduate.
+            Center for Enterpreneurship Development and
             <br />
-            <span style={{ color: GOLD }}>Graduate with a skill.</span>
+            <span style={{ color: GOLD }}>Students' Mentorship Program.</span>
           </h1>
 
           <p style={{
@@ -385,7 +385,7 @@ const HeroSection: React.FC = () => {
           </div>
 
           {/* Stats row */}
-          <div style={{
+          {/* <div style={{
             display: 'flex', gap: 32, marginTop: 72, flexWrap: 'wrap',
             opacity: loaded ? 1 : 0, animation: loaded ? 'fadeUp 0.75s ease forwards 0.6s' : 'none',
           }}>
@@ -402,7 +402,7 @@ const HeroSection: React.FC = () => {
                 </div>
               </div>
             ))}
-          </div>
+          </div> */}
         </div>
       </div>
 
@@ -448,7 +448,7 @@ const StorySection: React.FC = () => {
             <div style={{ borderRadius: 16, overflow: 'hidden', boxShadow: '0 24px 64px rgba(0,102,51,0.13)' }}>
               <img
                 src="director_james_adeyemi_portrait.png"
-                alt="Dr. James Adeyemi — CED Director"
+                alt="Dr. Adeniran Lateef Ariyo — CED Director"
                 style={{ width: '100%', height: 480, objectFit: 'cover', display: 'block' }}
               />
               <div style={{
@@ -459,7 +459,7 @@ const StorySection: React.FC = () => {
                 <p style={{ fontFamily: "'Playfair Display', serif", fontSize: 20, color: 'white', fontStyle: 'italic', lineHeight: 1.5, marginBottom: 10 }}>
                   &ldquo;We turn ambition into ability.&rdquo;
                 </p>
-                <span style={{ color: GOLD, fontSize: 12, fontWeight: 700 }}>— Dr. James Adeyemi, Centre Director</span>
+                <span style={{ color: GOLD, fontSize: 12, fontWeight: 700 }}>— Dr. Adeniran Lateef Ariyo, Centre Director</span>
               </div>
             </div>
             <div style={{
@@ -525,31 +525,18 @@ const StorySection: React.FC = () => {
           <h3 style={{ fontFamily: "'Playfair Display', serif", fontSize: 22, fontWeight: 600, color: '#1a1a1a', marginBottom: 32, textAlign: 'center' }}>
             How we got here
           </h3>
-          <div style={{ display: 'flex', gap: 0, overflowX: 'auto', paddingBottom: 8 }} className="ced-timeline">
+          <div className="ced-timeline">
             {MILESTONES.map((m, i) => (
-              <div key={m.year} style={{
-                flex: '1 0 160px', position: 'relative',
-                paddingTop: 28, paddingRight: 16,
-              }}>
+              <div key={m.year} className={`ced-timeline-item ${i === 0 ? 'is-first' : ''} ${i === MILESTONES.length - 1 ? 'is-last' : ''}`}>
                 {/* Connector line */}
-                <div style={{
-                  position: 'absolute', top: 11, left: i === 0 ? 16 : 0, right: i === MILESTONES.length - 1 ? '50%' : 0,
-                  height: 2,
-                  background: i < MILESTONES.length - 1 ? `linear-gradient(to right, ${PRIMARY}, ${GOLD})` : 'transparent',
-                }} />
+                <div className="ced-timeline-line" />
                 {/* Dot */}
-                <div style={{
-                  position: 'absolute', top: 4, left: i === 0 ? 12 : '50%', transform: i === 0 ? 'none' : 'translateX(-50%)',
-                  width: 16, height: 16, borderRadius: '50%',
-                  background: i === MILESTONES.length - 1 ? GOLD : PRIMARY,
-                  border: '3px solid white',
-                  boxShadow: `0 0 0 2px ${i === MILESTONES.length - 1 ? GOLD : PRIMARY}`,
-                  zIndex: 1,
-                }} />
-                <div style={{ paddingLeft: i === 0 ? 4 : 0, textAlign: i === 0 ? 'left' : 'center' }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: PRIMARY, letterSpacing: '0.5px' }}>{m.year}</div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: '#1a1a1a', marginTop: 4, lineHeight: 1.3 }}>{m.label}</div>
-                  <div style={{ fontSize: 12, color: '#888', marginTop: 4, lineHeight: 1.5 }}>{m.desc}</div>
+                <div className="ced-timeline-dot" />
+                {/* Content */}
+                <div className="ced-timeline-content">
+                  <div className="ced-timeline-year">{m.year}</div>
+                  <div className="ced-timeline-label">{m.label}</div>
+                  <div className="ced-timeline-desc">{m.desc}</div>
                 </div>
               </div>
             ))}
@@ -558,12 +545,132 @@ const StorySection: React.FC = () => {
       </div>
 
       <style>{`
+        /* Desktop styles (default) */
+        .ced-timeline {
+          display: flex;
+          gap: 0;
+          overflow-x: auto;
+          padding-bottom: 8px;
+          -webkit-overflow-scrolling: touch;
+        }
+        .ced-timeline-item {
+          flex: 1 0 160px;
+          position: relative;
+          padding-top: 28px;
+          padding-right: 16px;
+        }
+        .ced-timeline-line {
+          position: absolute;
+          top: 11px;
+          left: 0;
+          right: 0;
+          height: 2px;
+          background: linear-gradient(to right, ${PRIMARY}, ${GOLD});
+        }
+        .ced-timeline-item.is-first .ced-timeline-line {
+          left: 16px;
+        }
+        .ced-timeline-item.is-last .ced-timeline-line {
+          background: transparent;
+          display: none;
+        }
+        .ced-timeline-dot {
+          position: absolute;
+          top: 4px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+          background: ${PRIMARY};
+          border: 3px solid white;
+          box-shadow: 0 0 0 2px ${PRIMARY};
+          z-index: 1;
+        }
+        .ced-timeline-item.is-first .ced-timeline-dot {
+          left: 12px;
+          transform: none;
+        }
+        .ced-timeline-item.is-last .ced-timeline-dot {
+          background: ${GOLD};
+          box-shadow: 0 0 0 2px ${GOLD};
+        }
+        .ced-timeline-content {
+          text-align: center;
+        }
+        .ced-timeline-item.is-first .ced-timeline-content {
+          padding-left: 4px;
+          text-align: left;
+        }
+        .ced-timeline-year {
+          font-size: 11px;
+          font-weight: 700;
+          color: ${PRIMARY};
+          letter-spacing: 0.5px;
+        }
+        .ced-timeline-label {
+          font-size: 14px;
+          font-weight: 700;
+          color: #1a1a1a;
+          margin-top: 4px;
+          line-height: 1.3;
+        }
+        .ced-timeline-desc {
+          font-size: 12px;
+          color: #888;
+          margin-top: 4px;
+          line-height: 1.5;
+        }
+
+        /* Responsive overrides */
         @media (max-width: 960px) {
           .ced-story-top { grid-template-columns: 1fr !important; }
         }
         @media (max-width: 640px) {
-          .ced-timeline { flex-direction: column !important; gap: 0 !important; }
-          .ced-timeline > div { flex: none !important; padding: 0 0 20px 32px !important; border-left: 2px solid ${PRIMARY}; }
+          .ced-timeline {
+            flex-direction: column;
+            gap: 0;
+            overflow-x: visible;
+            padding-bottom: 0;
+            margin-left: 8px;
+          }
+          .ced-timeline-item {
+            flex: none;
+            width: 100%;
+            padding-top: 0;
+            padding-right: 0;
+            padding-left: 32px;
+            padding-bottom: 28px;
+            box-sizing: border-box;
+          }
+          .ced-timeline-line {
+            left: 7px;
+            top: 8px;
+            bottom: -8px;
+            width: 2px;
+            height: auto;
+            right: auto !important;
+            background: linear-gradient(to bottom, ${PRIMARY}, ${GOLD}) !important;
+            display: block !important;
+          }
+          .ced-timeline-item.is-first .ced-timeline-line {
+            left: 7px !important;
+          }
+          .ced-timeline-item.is-last .ced-timeline-line {
+            display: none !important;
+          }
+          .ced-timeline-dot,
+          .ced-timeline-item.is-first .ced-timeline-dot {
+            left: 0 !important;
+            transform: none !important;
+            top: 0 !important;
+          }
+          .ced-timeline-content,
+          .ced-timeline-item.is-first .ced-timeline-content {
+            text-align: left !important;
+            padding-left: 0 !important;
+            margin-top: -2px;
+          }
         }
       `}</style>
     </section>

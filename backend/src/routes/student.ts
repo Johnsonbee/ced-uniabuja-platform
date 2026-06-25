@@ -18,17 +18,6 @@ const includeOffering = {
 studentRouter.get(
   "/courses",
   asyncHandler(async (req, res) => {
-    const registrations = await prisma.registration.findMany({
-      where: { studentId: req.user!.id },
-      include: { offering: { include: includeOffering } },
-      orderBy: { createdAt: "desc" },
-    });
-
-    if (registrations.length > 0) {
-      res.json(registrations.map((registration) => registrationAsOffering(registration)));
-      return;
-    }
-
     const offerings = await prisma.courseOffering.findMany({
       where: {
         status: { in: ["open_for_registration", "in_progress"] },
@@ -39,6 +28,18 @@ studentRouter.get(
     });
 
     res.json(offerings.map(normalizeOffering));
+  })
+);
+
+studentRouter.get(
+  "/registrations",
+  asyncHandler(async (req, res) => {
+    const registrations = await prisma.registration.findMany({
+      where: { studentId: req.user!.id },
+      include: { offering: { include: includeOffering } },
+      orderBy: { createdAt: "desc" },
+    });
+    res.json(registrations.map((registration) => registrationAsOffering(registration)));
   })
 );
 
@@ -133,24 +134,37 @@ studentRouter.post(
   "/mark-attendance",
   asyncHandler(async (req, res) => {
     const { code } = z.object({ code: z.string().trim().min(4) }).parse(req.body);
-    const session = await prisma.attendanceSession.findFirst({
+    
+    // Find all active/open sessions matching this code
+    const sessions = await prisma.attendanceSession.findMany({
       where: { code: code.toUpperCase(), status: "open" },
       include: { offering: true },
       orderBy: { createdAt: "desc" },
     });
 
-    if (!session) {
+    if (sessions.length === 0) {
       throw new AppError(404, "Attendance session not found or already closed", "INVALID_ATTENDANCE_CODE");
     }
-    if (session.expiresAt < new Date()) {
-      throw new AppError(400, "Attendance session has expired", "ATTENDANCE_EXPIRED");
+
+    // Find the student's active registrations matching any of the offerings associated with those sessions
+    const registrations = await prisma.registration.findMany({
+      where: {
+        studentId: req.user!.id,
+        status: "active",
+        offeringId: { in: sessions.map((s) => s.offeringId) },
+      },
+    });
+
+    if (registrations.length === 0) {
+      throw new AppError(403, "You are not enrolled in any offering active for this code", "NOT_ENROLLED");
     }
 
-    const registration = await prisma.registration.findUnique({
-      where: { studentId_offeringId: { studentId: req.user!.id, offeringId: session.offeringId } },
-    });
-    if (!registration || registration.status !== "active") {
-      throw new AppError(403, "You are not enrolled in this offering", "NOT_ENROLLED");
+    // Match the session corresponding to the student's enrollment
+    const activeRegistration = registrations[0];
+    const session = sessions.find((s) => s.offeringId === activeRegistration.offeringId)!;
+
+    if (session.expiresAt < new Date()) {
+      throw new AppError(400, "Attendance session has expired", "ATTENDANCE_EXPIRED");
     }
 
     const record = await prisma.attendanceRecord.create({

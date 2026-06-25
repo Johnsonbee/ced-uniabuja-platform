@@ -10,15 +10,17 @@ import { formatDate } from '@/utils/format'
 import { Users, Calendar, Clock, BookOpen } from 'lucide-react'
 
 export function MyBatch() {
-  const { data: batch, isLoading } = useApiQuery(
+  const { data: batch, isLoading: batchLoading } = useApiQuery(
     ['student', 'batch'],
     () => api.getStudentBatch()
   )
 
-  const { data: registrations } = useApiQuery(
+  const { data: registrations, isLoading: registrationsLoading } = useApiQuery(
     ['student', 'registrations'],
-    () => api.getStudentCourses()
+    () => api.getStudentRegistrations()
   )
+
+  const isLoading = batchLoading || registrationsLoading
 
   if (isLoading) {
     return <LoadingSpinner fullScreen text="Loading batch information..." />

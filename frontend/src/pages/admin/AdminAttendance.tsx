@@ -15,17 +15,17 @@ export function AdminAttendance() {
   const [batchFilter, setBatchFilter] = useState('')
   const [offeringFilter, setOfferingFilter] = useState('')
 
-  const { data: attendance, isLoading } = useApiQuery(
+  const { data: attendance, isLoading: attendanceLoading } = useApiQuery(
     ['admin', 'attendance'],
     () => api.getAdminAttendance()
   )
 
-  const { data: batches } = useApiQuery(
+  const { data: batches, isLoading: batchesLoading } = useApiQuery(
     ['admin', 'batches'],
     () => api.getBatches()
   )
 
-  const { data: offerings } = useApiQuery(
+  const { data: offerings, isLoading: offeringsLoading } = useApiQuery(
     ['admin', 'offerings'],
     () => api.getOfferings()
   )
@@ -42,6 +42,8 @@ export function AdminAttendance() {
     late: filteredAttendance?.filter((a: any) => a.status === 'late').length || 0,
     total: filteredAttendance?.length || 0,
   }
+
+  const isLoading = attendanceLoading || batchesLoading || offeringsLoading
 
   if (isLoading) {
     return <LoadingSpinner fullScreen text="Loading attendance records..." />

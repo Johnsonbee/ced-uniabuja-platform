@@ -63,6 +63,6 @@ export function calculatePercentage(value: number, total: number): number {
 }
 
 export function validateMatricNumber(matric: string): boolean {
-  const regex = /^\d{2}\/\d{3}[A-Z]{3}\/\d{3}$/
+  const regex = /^\d{2}\/\d{3}[A-Za-z]{3}\/\d{3}$/
   return regex.test(matric)
 }

@@ -4,23 +4,26 @@ import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Card } from '@/components/ui/Card'
 import { Alert } from '@/components/ui/Alert'
-import { GraduationCap, Eye, EyeOff, Hash, User, Phone } from 'lucide-react'
+import { GraduationCap, Eye, EyeOff, Hash, User, Mail } from 'lucide-react'
 import { validateMatricNumber } from '@/utils/format'
 import { Logo } from '@/components/ui/Logo'
+import { useAuth } from '@/context/AuthContext'
 import api from '@/services/api'
 import toast from 'react-hot-toast'
 
 export function RegisterPage() {
   const navigate = useNavigate()
+  const { login } = useAuth()
   const [formData, setFormData] = useState({
     name: '',
     matricNumber: '',
-    phone: '',
+    email: '',
     password: '',
     confirmPassword: '',
   })
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const [isRegistered, setIsRegistered] = useState(false)
   const [error, setError] = useState('')
 
   const handleChange = (field: string, value: string) => {
@@ -52,17 +55,51 @@ export function RegisterPage() {
       await api.request('POST', '/auth/register', {
         name: formData.name,
         matricNumber: formData.matricNumber,
-        phone: formData.phone,
+        email: formData.email,
         password: formData.password,
         role: 'STUDENT',
       })
+      
+      // Auto-login the student after successful registration
+      await login(formData.matricNumber, formData.password)
+      setIsRegistered(true)
       toast.success('Account created successfully!')
-      navigate('/login')
     } catch (err: any) {
       setError(err.response?.data?.message || 'Registration failed. Please try again.')
     } finally {
       setIsLoading(false)
     }
+  }
+
+  if (isRegistered) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-ced-50 via-white to-emerald-50 flex items-center justify-center p-4">
+        <div className="w-full max-w-md">
+          <div className="text-center mb-8 flex flex-col items-center animate-fade-in">
+            <Logo size="lg" showText={false} className="mb-4" />
+            <h1 className="text-2xl font-bold text-gray-900 mt-2">Registration Successful!</h1>
+          </div>
+
+          <Card padding="lg" shadow="lg" className="text-center py-8 px-6 animate-slide-up">
+            <div className="mx-auto w-16 h-16 bg-ced-100 rounded-full flex items-center justify-center mb-6 animate-pulse-slow">
+              <GraduationCap className="w-10 h-10 text-ced-600 animate-bounce" style={{ animationDuration: '3s' }} />
+            </div>
+            
+            <h2 className="text-xl font-bold text-gray-900 mb-2">Welcome to CED, {formData.name}!</h2>
+            <p className="text-sm text-gray-600 mb-8 leading-relaxed">
+              Your account has been created successfully. You can now browse our vocational programs and register for a batch.
+            </p>
+
+            <Button
+              onClick={() => navigate('/student/courses')}
+              className="w-full bg-ced-600 hover:bg-ced-700 text-white font-semibold py-3 rounded-lg shadow-md hover:shadow-lg transition-all"
+            >
+              Browse Courses
+            </Button>
+          </Card>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -102,12 +139,13 @@ export function RegisterPage() {
             />
 
             <Input
-              label="Phone Number"
-              type="tel"
-              placeholder="+234 800 000 0000"
-              value={formData.phone}
-              onChange={(e) => handleChange('phone', e.target.value)}
-              leftIcon={<Phone className="w-4 h-4" />}
+              label="Email Address"
+              type="email"
+              placeholder="student@example.com"
+              value={formData.email}
+              onChange={(e) => handleChange('email', e.target.value)}
+              leftIcon={<Mail className="w-4 h-4" />}
+              required
             />
 
             <div className="relative">

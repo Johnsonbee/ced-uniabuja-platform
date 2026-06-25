@@ -19,16 +19,20 @@ export function BrowseCourses() {
   const [categoryFilter, setCategoryFilter] = useState('')
   const [selectedOffering, setSelectedOffering] = useState<any>(null)
   const [showConfirmModal, setShowConfirmModal] = useState(false)
+  const [showSuccessModal, setShowSuccessModal] = useState(false)
+  const [successCourseName, setSuccessCourseName] = useState('')
 
-  const { data: offerings, isLoading } = useApiQuery(
+  const { data: offerings, isLoading: offeringsLoading } = useApiQuery(
     ['student', 'offerings'],
     () => api.getStudentCourses()
   )
 
-  const { data: registrations } = useApiQuery(
+  const { data: registrations, isLoading: registrationsLoading } = useApiQuery(
     ['student', 'registrations'],
-    () => api.getStudentCourses()
+    () => api.getStudentRegistrations()
   )
+
+  const isLoading = offeringsLoading || registrationsLoading
 
   const registerMutation = useApiMutation(
     (offeringId: string) => api.registerForOffering(offeringId),
@@ -53,9 +57,10 @@ export function BrowseCourses() {
     if (!selectedOffering) return
     try {
       await registerMutation.mutateAsync(selectedOffering.id)
-      toast.success(`Successfully registered for ${selectedOffering.course?.name}!`)
+      setSuccessCourseName(selectedOffering.course?.name || 'the course')
       setShowConfirmModal(false)
       setSelectedOffering(null)
+      setShowSuccessModal(true)
     } catch (err: any) {
       toast.error(err.response?.data?.message || 'Registration failed')
     }
@@ -207,6 +212,32 @@ export function BrowseCourses() {
               onClick={handleRegister}
             >
               Confirm Enrollment
+            </Button>
+          </div>
+        </div>
+      </Modal>
+
+      {/* Success Modal */}
+      <Modal
+        isOpen={showSuccessModal}
+        onClose={() => setShowSuccessModal(false)}
+        title="Enrollment Successful"
+        size="sm"
+      >
+        <div className="space-y-4 text-center py-4">
+          <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-2">
+            <CheckCircle className="w-6 h-6 text-emerald-600" />
+          </div>
+          <h3 className="text-lg font-semibold text-gray-900">Enrolled Successfully!</h3>
+          <p className="text-sm text-gray-500">
+            You have successfully enrolled in <strong>{successCourseName}</strong>.
+          </p>
+          <div className="pt-2">
+            <Button
+              className="w-full font-medium"
+              onClick={() => setShowSuccessModal(false)}
+            >
+              Browse Available Courses
             </Button>
           </div>
         </div>

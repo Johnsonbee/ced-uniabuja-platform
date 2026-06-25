@@ -63,6 +63,11 @@ class ApiService {
     return data
   }
 
+  async getStudentRegistrations() {
+    const { data } = await this.client.get('/student/registrations')
+    return data
+  }
+
   async getStudentBatch() {
     const { data } = await this.client.get('/student/batch')
     return data

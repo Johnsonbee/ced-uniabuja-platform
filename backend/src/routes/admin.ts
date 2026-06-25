@@ -53,16 +53,16 @@ const facilitatorSchema = z.object({
 
 const scoreEntrySchema = z.object({
   studentId: z.string().uuid(),
-  practical: z.number().int().min(0).max(100).nullable().optional(),
-  theory: z.number().int().min(0).max(100).nullable().optional(),
-  test: z.number().int().min(0).max(100).nullable().optional(),
+  project: z.number().int().min(0).max(100).nullable().optional(),
+  assessment: z.number().int().min(0).max(100).nullable().optional(),
+  attendance: z.number().int().min(0).max(100).nullable().optional(),
   published: z.boolean().optional(),
 });
 
 const scorePatchSchema = z.object({
-  practical: z.number().int().min(0).max(100).nullable().optional(),
-  theory: z.number().int().min(0).max(100).nullable().optional(),
-  test: z.number().int().min(0).max(100).nullable().optional(),
+  project: z.number().int().min(0).max(100).nullable().optional(),
+  assessment: z.number().int().min(0).max(100).nullable().optional(),
+  attendance: z.number().int().min(0).max(100).nullable().optional(),
   published: z.boolean().optional(),
 });
 
@@ -248,30 +248,40 @@ adminRouter.post(
     await assertOfferingExists(req.params.id);
     await assertStudentsRegistered(req.params.id, input.scores.map((score) => score.studentId));
 
-    const saved = await prisma.$transaction(
-      input.scores.map((score) => {
-        const total = (score.practical ?? 0) + (score.theory ?? 0) + (score.test ?? 0);
-        return prisma.score.upsert({
+    const saved = await prisma.$transaction(async (tx) => {
+      const promises = input.scores.map(async (score) => {
+        const existing = await tx.score.findUnique({
+          where: { studentId_offeringId: { studentId: score.studentId, offeringId: req.params.id } },
+        });
+
+        const project = score.project !== undefined ? score.project : (existing ? existing.project : null);
+        const assessment = score.assessment !== undefined ? score.assessment : (existing ? existing.assessment : null);
+        const attendance = score.attendance !== undefined ? score.attendance : (existing ? existing.attendance : null);
+
+        const total = (project ?? 0) + (assessment ?? 0) + (attendance ?? 0);
+
+        return tx.score.upsert({
           where: { studentId_offeringId: { studentId: score.studentId, offeringId: req.params.id } },
           create: {
             studentId: score.studentId,
             offeringId: req.params.id,
-            practical: score.practical ?? null,
-            theory: score.theory ?? null,
-            test: score.test ?? null,
+            project,
+            assessment,
+            attendance,
             total,
             published: score.published ?? false,
           },
           update: {
-            practical: score.practical ?? null,
-            theory: score.theory ?? null,
-            test: score.test ?? null,
+            project,
+            assessment,
+            attendance,
             total,
             published: score.published ?? false,
           },
         });
-      })
-    );
+      });
+      return Promise.all(promises);
+    });
 
     res.json(saved);
   })
@@ -286,10 +296,10 @@ adminRouter.patch(
       throw new AppError(404, "Score not found", "SCORE_NOT_FOUND");
     }
 
-    const practical = input.practical !== undefined ? input.practical : existing.practical;
-    const theory = input.theory !== undefined ? input.theory : existing.theory;
-    const test = input.test !== undefined ? input.test : existing.test;
-    const total = (practical ?? 0) + (theory ?? 0) + (test ?? 0);
+    const project = input.project !== undefined ? input.project : existing.project;
+    const assessment = input.assessment !== undefined ? input.assessment : existing.assessment;
+    const attendance = input.attendance !== undefined ? input.attendance : existing.attendance;
+    const total = (project ?? 0) + (assessment ?? 0) + (attendance ?? 0);
 
     const score = await prisma.score.update({
       where: { id: req.params.id },
@@ -314,8 +324,10 @@ adminRouter.get(
       totalBatches,
       activeBatches,
       registrations,
-      attendanceRecords,
-      scores,
+      totalAttendance,
+      presentAttendance,
+      totalScores,
+      passedScores,
       coursePopularity,
     ] = await Promise.all([
       prisma.user.count({ where: { role: "STUDENT" } }),
@@ -324,8 +336,10 @@ adminRouter.get(
       prisma.batch.count(),
       prisma.batch.count({ where: { status: { in: ["OPEN", "ACTIVE"] } } }),
       prisma.registration.findMany({ select: { createdAt: true } }),
-      prisma.attendanceRecord.findMany({ select: { status: true } }),
-      prisma.score.findMany({ where: { published: true }, select: { total: true } }),
+      prisma.attendanceRecord.count(),
+      prisma.attendanceRecord.count({ where: { status: "present" } }),
+      prisma.score.count({ where: { published: true } }),
+      prisma.score.count({ where: { published: true, total: { gte: 50 } } }),
       prisma.courseOffering.findMany({
         include: { course: true, _count: { select: { registrations: true } } },
         orderBy: { enrolledCount: "desc" },
@@ -333,10 +347,8 @@ adminRouter.get(
       }),
     ]);
 
-    const present = attendanceRecords.filter((record) => record.status === "present").length;
-    const averageAttendance = attendanceRecords.length ? Math.round((present / attendanceRecords.length) * 100) : 0;
-    const passed = scores.filter((score) => (score.total ?? 0) >= 50).length;
-    const completionRate = scores.length ? Math.round((passed / scores.length) * 100) : 0;
+    const averageAttendance = totalAttendance ? Math.round((presentAttendance / totalAttendance) * 100) : 0;
+    const completionRate = totalScores ? Math.round((passedScores / totalScores) * 100) : 0;
 
     res.json({
       totalStudents,

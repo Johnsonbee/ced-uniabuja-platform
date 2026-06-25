@@ -36,17 +36,17 @@ export function OfferingManagement() {
     () => api.getOfferings()
   )
 
-  const { data: courses } = useApiQuery(
+  const { data: courses, isLoading: coursesLoading } = useApiQuery(
     ['admin', 'courses'],
     () => api.getCourses()
   )
 
-  const { data: batches } = useApiQuery(
+  const { data: batches, isLoading: batchesLoading } = useApiQuery(
     ['admin', 'batches'],
     () => api.getBatches()
   )
 
-  const { data: facilitators } = useApiQuery(
+  const { data: facilitators, isLoading: facilitatorsLoading } = useApiQuery(
     ['admin', 'facilitators'],
     () => api.getFacilitators()
   )
@@ -120,7 +120,7 @@ export function OfferingManagement() {
     }
   }
 
-  const isLoading = offeringsLoading
+  const isLoading = offeringsLoading || coursesLoading || batchesLoading || facilitatorsLoading
 
   if (isLoading) {
     return <LoadingSpinner fullScreen text="Loading offerings..." />

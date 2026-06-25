@@ -24,29 +24,33 @@ interface NavItem {
   path: string
   icon: React.ElementType
   roles: string[]
+  section: string
 }
 
 const navItems: NavItem[] = [
-  { label: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard, roles: ['ADMIN'] },
-  { label: 'Course Catalog', path: '/admin/courses', icon: BookOpen, roles: ['ADMIN'] },
-  { label: 'Batches', path: '/admin/batches', icon: Users, roles: ['ADMIN'] },
-  { label: 'Offerings', path: '/admin/offerings', icon: GraduationCap, roles: ['ADMIN'] },
-  { label: 'Students', path: '/admin/students', icon: Users, roles: ['ADMIN'] },
-  { label: 'Facilitators', path: '/admin/facilitators', icon: User, roles: ['ADMIN'] },
-  { label: 'Attendance', path: '/admin/attendance', icon: ClipboardCheck, roles: ['ADMIN'] },
-  { label: 'Scores', path: '/admin/scores', icon: BarChart3, roles: ['ADMIN'] },
-  { label: 'Analytics', path: '/admin/analytics', icon: BarChart3, roles: ['ADMIN'] },
+  // ADMIN
+  { label: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard, roles: ['ADMIN'], section: 'Overview' },
+  { label: 'Course Catalog', path: '/admin/courses', icon: BookOpen, roles: ['ADMIN'], section: 'Catalog' },
+  { label: 'Batches', path: '/admin/batches', icon: Users, roles: ['ADMIN'], section: 'Catalog' },
+  { label: 'Offerings', path: '/admin/offerings', icon: GraduationCap, roles: ['ADMIN'], section: 'Catalog' },
+  { label: 'Students', path: '/admin/students', icon: Users, roles: ['ADMIN'], section: 'Users' },
+  { label: 'Facilitators', path: '/admin/facilitators', icon: User, roles: ['ADMIN'], section: 'Users' },
+  { label: 'Attendance', path: '/admin/attendance', icon: ClipboardCheck, roles: ['ADMIN'], section: 'Academics' },
+  { label: 'Scores', path: '/admin/scores', icon: BarChart3, roles: ['ADMIN'], section: 'Academics' },
+  { label: 'Analytics', path: '/admin/analytics', icon: BarChart3, roles: ['ADMIN'], section: 'System' },
 
-  { label: 'Dashboard', path: '/facilitator/dashboard', icon: LayoutDashboard, roles: ['FACILITATOR'] },
-  { label: 'My Offerings', path: '/facilitator/offerings', icon: GraduationCap, roles: ['FACILITATOR'] },
-  { label: 'Attendance', path: '/facilitator/attendance', icon: ClipboardCheck, roles: ['FACILITATOR'] },
-  { label: 'Scores', path: '/facilitator/scores', icon: BarChart3, roles: ['FACILITATOR'] },
+  // FACILITATOR
+  { label: 'Dashboard', path: '/facilitator/dashboard', icon: LayoutDashboard, roles: ['FACILITATOR'], section: 'Overview' },
+  { label: 'My Offerings', path: '/facilitator/offerings', icon: GraduationCap, roles: ['FACILITATOR'], section: 'Teaching' },
+  { label: 'Attendance', path: '/facilitator/attendance', icon: ClipboardCheck, roles: ['FACILITATOR'], section: 'Tracking' },
+  { label: 'Scores', path: '/facilitator/scores', icon: BarChart3, roles: ['FACILITATOR'], section: 'Tracking' },
 
-  { label: 'Dashboard', path: '/student/dashboard', icon: LayoutDashboard, roles: ['STUDENT'] },
-  { label: 'Browse Courses', path: '/student/courses', icon: BookOpen, roles: ['STUDENT'] },
-  { label: 'My Batch', path: '/student/batch', icon: Users, roles: ['STUDENT'] },
-  { label: 'Attendance', path: '/student/attendance', icon: ClipboardCheck, roles: ['STUDENT'] },
-  { label: 'Scores', path: '/student/scores', icon: BarChart3, roles: ['STUDENT'] },
+  // STUDENT
+  { label: 'Dashboard', path: '/student/dashboard', icon: LayoutDashboard, roles: ['STUDENT'], section: 'Overview' },
+  { label: 'Browse Courses', path: '/student/courses', icon: BookOpen, roles: ['STUDENT'], section: 'My Learning' },
+  { label: 'My Batch', path: '/student/batch', icon: Users, roles: ['STUDENT'], section: 'My Learning' },
+  { label: 'Attendance', path: '/student/attendance', icon: ClipboardCheck, roles: ['STUDENT'], section: 'Academics' },
+  { label: 'Scores', path: '/student/scores', icon: BarChart3, roles: ['STUDENT'], section: 'Academics' },
 ]
 
 export function Navbar() {
@@ -63,10 +67,32 @@ export function Navbar() {
     navigate('/login')
   }
 
+  // Group nav items by section
+  interface SectionGroup {
+    name: string
+    items: NavItem[]
+  }
+
+  const sectionGroups: SectionGroup[] = []
+  filteredNavItems.forEach((item) => {
+    let group = sectionGroups.find((g) => g.name === item.section)
+    if (!group) {
+      group = { name: item.section, items: [] }
+      sectionGroups.push(group)
+    }
+    group.items.push(item)
+  })
+
+  const getRoleDisplayName = (role?: string) => {
+    if (role === 'ADMIN') return 'Administrator'
+    if (role === 'FACILITATOR') return 'Facilitator'
+    return 'Student'
+  }
+
   return (
     <>
       {/* Top Bar */}
-      <header className="fixed top-0 left-0 right-0 h-16 bg-white border-b border-gray-100 z-40 flex items-center px-4 lg:px-6">
+      <header className="fixed top-0 left-0 right-0 h-16 bg-white border-b border-gray-100 z-50 flex items-center px-4 lg:px-6">
         <div className="flex items-center gap-3 lg:hidden">
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
@@ -129,28 +155,55 @@ export function Navbar() {
 
       {/* Sidebar - Desktop */}
       <aside className="fixed left-0 top-16 bottom-0 w-64 bg-white border-r border-gray-100 hidden lg:flex flex-col z-30">
-        <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-0.5">
-          {filteredNavItems.map((item) => {
-            const isActive = location.pathname === item.path
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={cn(
-                  'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200',
-                  isActive
-                    ? 'bg-ced-50 text-ced-700'
-                    : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
-                )}
-              >
-                <item.icon className={cn('w-5 h-5', isActive ? 'text-ced-600' : 'text-gray-400')} />
-                {item.label}
-              </Link>
-            )
-          })}
+        {/* User Profile Card inside desktop sidebar */}
+        <div className="px-4 py-5 border-b border-gray-100 flex items-center gap-3">
+          <div className="w-12 h-12 bg-ced-100 rounded-full flex items-center justify-center border border-ced-200 flex-shrink-0">
+            <User className="w-6 h-6 text-ced-700" />
+          </div>
+          <div className="min-w-0">
+            <h3 className="text-sm font-bold text-gray-900 truncate">{user?.name}</h3>
+            <span className="text-[10px] uppercase tracking-wider font-semibold text-ced-700 bg-ced-50 px-2 py-0.5 rounded border border-ced-100 inline-block mt-0.5">
+              {getRoleDisplayName(user?.role)}
+            </span>
+          </div>
+        </div>
+
+        <nav className="flex-1 overflow-y-auto py-6 px-4 space-y-6">
+          {sectionGroups.map((group) => (
+            <div key={group.name} className="space-y-1">
+              <h4 className="px-3 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">
+                {group.name}
+              </h4>
+              {group.items.map((item) => {
+                const isActive = location.pathname === item.path
+                return (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className={cn(
+                      'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200',
+                      isActive
+                        ? 'bg-ced-50 text-ced-700 font-semibold shadow-sm'
+                        : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                    )}
+                  >
+                    <item.icon className={cn('w-4 h-4', isActive ? 'text-ced-600' : 'text-gray-400')} />
+                    {item.label}
+                  </Link>
+                )
+              })}
+            </div>
+          ))}
         </nav>
 
-        <div className="p-4 border-t border-gray-100">
+        <div className="p-4 border-t border-gray-100 space-y-2">
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+          >
+            <LogOut className="w-4 h-4" />
+            Sign Out
+          </button>
           <div className="bg-ced-50 rounded-lg p-3">
             <p className="text-xs font-medium text-ced-800">CED Platform v1.0</p>
             <p className="text-[10px] text-ced-600 mt-0.5">Centre for Entrepreneurship Development</p>
@@ -161,32 +214,89 @@ export function Navbar() {
       {/* Mobile Sidebar Overlay */}
       {mobileOpen && (
         <>
+          <style>{`
+            @keyframes drawerSlideIn {
+              from { transform: translateX(-100%); }
+              to { transform: translateX(0); }
+            }
+            .animate-drawer-slide-in {
+              animation: drawerSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            }
+          `}</style>
           <div
-            className="fixed inset-0 bg-black/30 z-40 lg:hidden"
+            className="fixed top-16 left-2/3 right-0 bottom-0 bg-black/20 backdrop-blur-sm z-40 lg:hidden"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="fixed left-0 top-16 bottom-0 w-64 bg-white border-r border-gray-100 z-50 lg:hidden flex flex-col">
-            <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-0.5">
-              {filteredNavItems.map((item) => {
-                const isActive = location.pathname === item.path
-                return (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    onClick={() => setMobileOpen(false)}
-                    className={cn(
-                      'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200',
-                      isActive
-                        ? 'bg-ced-50 text-ced-700'
-                        : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
-                    )}
-                  >
-                    <item.icon className={cn('w-5 h-5', isActive ? 'text-ced-600' : 'text-gray-400')} />
-                    {item.label}
-                  </Link>
-                )
-              })}
+          <aside className="fixed left-0 top-0 bottom-0 w-2/3 bg-white border-r border-gray-100 shadow-2xl z-50 lg:hidden flex flex-col animate-drawer-slide-in">
+            {/* Drawer Header with Logo and Close Button */}
+            <div className="h-16 border-b border-gray-100 flex items-center justify-between px-4 flex-shrink-0">
+              <Link to="/" onClick={() => setMobileOpen(false)}>
+                <Logo size="md" />
+              </Link>
+              <button
+                onClick={() => setMobileOpen(false)}
+                className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors text-gray-500"
+                aria-label="Close menu"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* User Profile Card inside mobile sidebar drawer */}
+            <div className="px-4 py-5 border-b border-gray-100 flex items-center gap-3">
+              <div className="w-12 h-12 bg-ced-100 rounded-full flex items-center justify-center border border-ced-200 flex-shrink-0">
+                <User className="w-6 h-6 text-ced-700" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold text-gray-900 truncate">{user?.name}</h3>
+                <span className="text-[10px] uppercase tracking-wider font-semibold text-ced-700 bg-ced-50 px-2 py-0.5 rounded border border-ced-100 inline-block mt-0.5">
+                  {getRoleDisplayName(user?.role)}
+                </span>
+              </div>
+            </div>
+
+            <nav className="flex-1 overflow-y-auto py-6 px-4 space-y-6">
+              {sectionGroups.map((group) => (
+                <div key={group.name} className="space-y-1">
+                  <h4 className="px-3 text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">
+                    {group.name}
+                  </h4>
+                  {group.items.map((item) => {
+                    const isActive = location.pathname === item.path
+                    return (
+                      <Link
+                        key={item.path}
+                        to={item.path}
+                        onClick={() => setMobileOpen(false)}
+                        className={cn(
+                          'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200',
+                          isActive
+                            ? 'bg-ced-50 text-ced-700 font-semibold shadow-sm'
+                            : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                        )}
+                      >
+                        <item.icon className={cn('w-4 h-4', isActive ? 'text-ced-600' : 'text-gray-400')} />
+                        {item.label}
+                      </Link>
+                    )
+                  })}
+                </div>
+              ))}
             </nav>
+
+            <div className="p-4 border-t border-gray-100 space-y-2">
+              <button
+                onClick={handleLogout}
+                className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+              >
+                <LogOut className="w-4 h-4" />
+                Sign Out
+              </button>
+              <div className="bg-ced-50 rounded-lg p-3">
+                <p className="text-xs font-medium text-ced-800">CED Platform v1.0</p>
+                <p className="text-[10px] text-ced-600 mt-0.5">Centre for Entrepreneurship Development</p>
+              </div>
+            </div>
           </aside>
         </>
       )}

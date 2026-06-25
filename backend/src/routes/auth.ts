@@ -12,12 +12,12 @@ import { toPublicUser } from "../utils/serializers.js";
 
 export const authRouter = Router();
 
-const matricRegex = /^\d{2}\/\d{3}[A-Z]{3}\/\d{3}$/;
+const matricRegex = /^\d{2}\/\d{3}[A-Za-z]{3}\/\d{3}$/;
 
 const registerSchema = z.object({
   name: z.string().trim().min(2),
   matricNumber: z.string().trim().regex(matricRegex),
-  phone: z.string().trim().optional().nullable(),
+  email: z.string().trim().email(),
   password: z.string().min(8),
   role: z.literal("STUDENT").optional(),
 });
@@ -37,10 +37,16 @@ authRouter.post(
   asyncHandler(async (req, res) => {
     const input = registerSchema.parse(req.body);
     const matricNumber = input.matricNumber.toUpperCase();
+    const email = input.email.toLowerCase();
 
-    const existing = await prisma.user.findUnique({ where: { matricNumber } });
-    if (existing) {
+    const existingMatric = await prisma.user.findUnique({ where: { matricNumber } });
+    if (existingMatric) {
       throw new AppError(409, "A student with this matric number already exists", "MATRIC_EXISTS");
+    }
+
+    const existingEmail = await prisma.user.findUnique({ where: { email } });
+    if (existingEmail) {
+      throw new AppError(409, "A user with this email address already exists", "EMAIL_EXISTS");
     }
 
     const passwordHash = await bcrypt.hash(input.password, 12);
@@ -48,7 +54,7 @@ authRouter.post(
       data: {
         name: input.name,
         matricNumber,
-        phone: input.phone || null,
+        email,
         passwordHash,
         role: "STUDENT",
       },

@@ -17,9 +17,9 @@ const includeOffering = {
 
 const scoreEntrySchema = z.object({
   studentId: z.string().uuid(),
-  practical: z.number().int().min(0).max(100).nullable().optional(),
-  theory: z.number().int().min(0).max(100).nullable().optional(),
-  test: z.number().int().min(0).max(100).nullable().optional(),
+  project: z.number().int().min(0).max(100).nullable().optional(),
+  assessment: z.number().int().min(0).max(100).nullable().optional(),
+  attendance: z.number().int().min(0).max(100).nullable().optional(),
   published: z.boolean().optional(),
 });
 
@@ -105,6 +105,7 @@ facilitatorRouter.post(
         z.object({
           studentId: z.string().uuid(),
           status: z.enum(["present", "absent", "late"]).default("present"),
+          sessionDate: z.string().optional(),
         })
       ),
     }).parse(req.body);
@@ -116,6 +117,7 @@ facilitatorRouter.post(
             studentId: item.studentId,
             offeringId: req.params.id,
             status: item.status,
+            sessionDate: item.sessionDate ? new Date(item.sessionDate) : undefined,
             markedBy: req.user!.id,
           },
         })
@@ -136,30 +138,40 @@ facilitatorRouter.post(
 
     await assertStudentsRegistered(req.params.id, input.scores.map((score) => score.studentId));
 
-    const saved = await prisma.$transaction(
-      input.scores.map((score) => {
-        const total = (score.practical ?? 0) + (score.theory ?? 0) + (score.test ?? 0);
-        return prisma.score.upsert({
+    const saved = await prisma.$transaction(async (tx) => {
+      const promises = input.scores.map(async (score) => {
+        const existing = await tx.score.findUnique({
+          where: { studentId_offeringId: { studentId: score.studentId, offeringId: req.params.id } },
+        });
+
+        const project = score.project !== undefined ? score.project : (existing ? existing.project : null);
+        const assessment = score.assessment !== undefined ? score.assessment : (existing ? existing.assessment : null);
+        const attendance = score.attendance !== undefined ? score.attendance : (existing ? existing.attendance : null);
+
+        const total = (project ?? 0) + (assessment ?? 0) + (attendance ?? 0);
+
+        return tx.score.upsert({
           where: { studentId_offeringId: { studentId: score.studentId, offeringId: req.params.id } },
           create: {
             studentId: score.studentId,
             offeringId: req.params.id,
-            practical: score.practical ?? null,
-            theory: score.theory ?? null,
-            test: score.test ?? null,
+            project,
+            assessment,
+            attendance,
             total,
             published: score.published ?? false,
           },
           update: {
-            practical: score.practical ?? null,
-            theory: score.theory ?? null,
-            test: score.test ?? null,
+            project,
+            assessment,
+            attendance,
             total,
             published: score.published ?? false,
           },
         });
-      })
-    );
+      });
+      return Promise.all(promises);
+    });
 
     res.json(saved);
   })

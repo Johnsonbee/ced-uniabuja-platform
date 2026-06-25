@@ -1,8 +1,12 @@
 import React from 'react'
-import { Outlet, Link } from 'react-router-dom'
+import { Outlet, Link, useLocation } from 'react-router-dom'
 import { Logo } from '@/components/ui/Logo'
+import { cn } from '@/utils/cn'
 
 export function PublicLayout() {
+  const location = useLocation()
+  const isAuthPage = location.pathname === '/login' || location.pathname === '/register'
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-ced-50 via-white to-emerald-50">
       {/* Navigation */}
@@ -12,7 +16,7 @@ export function PublicLayout() {
             <Link to="/">
               <Logo size="md" />
             </Link>
-            <div className="flex items-center gap-4">
+            <div className={cn("flex items-center gap-4", isAuthPage && "hidden md:flex")}>
               <Link
                 to="/login"
                 className="text-sm font-medium text-gray-600 hover:text-ced-700 transition-colors"
@@ -37,3 +41,4 @@ export function PublicLayout() {
     </div>
   )
 }
+
