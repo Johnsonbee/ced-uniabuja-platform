@@ -18,13 +18,13 @@ export function PublicLayout() {
             </Link>
             <div className={cn("flex items-center gap-4", isAuthPage && "hidden md:flex")}>
               <Link
-                to="/login"
+                to="/system-notice"
                 className="text-sm font-medium text-gray-600 hover:text-ced-700 transition-colors"
               >
                 Sign In
               </Link>
               <Link
-                to="/register"
+                to="/system-notice"
                 className="text-sm font-medium bg-ced-600 text-white px-4 py-2 rounded-lg hover:bg-ced-700 transition-colors"
               >
                 Get Started

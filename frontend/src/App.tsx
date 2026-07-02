@@ -7,6 +7,7 @@ import { DashboardLayout } from '@/components/layout/DashboardLayout'
 import { HomePage } from '@/pages/HomePage'
 import { LoginPage } from '@/pages/LoginPage'
 import { RegisterPage } from '@/pages/RegisterPage'
+import { SystemNoticePage } from '@/pages/SystemNoticePage'
 import { UnauthorizedPage } from '@/pages/UnauthorizedPage'
 
 // ── LANDING PAGE (NEW) ──────────────────────
@@ -101,13 +102,16 @@ function App() {
             <Route path="/" element={<CEDLandingPage />} />
 
             {/* ── PUBLIC ROUTES ───────────────── */}
+            <Route path="/login" element={<SystemNoticePage />} />
+            <Route path="/register" element={<SystemNoticePage />} />
+            <Route path="/student/register" element={<SystemNoticePage />} />
+            <Route path="/system-notice" element={<SystemNoticePage />} />
+
             <Route element={<PublicLayout />}>
               {/* Keep old home page accessible */}
               <Route path="/home" element={<HomePage />} />
-              
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/register" element={<RegisterPage />} />
             </Route>
+
 
             <Route path="/unauthorized" element={<UnauthorizedPage />} />
 

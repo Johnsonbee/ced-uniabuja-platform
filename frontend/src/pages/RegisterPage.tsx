@@ -9,9 +9,12 @@ import { validateMatricNumber } from '@/utils/format'
 import { Logo } from '@/components/ui/Logo'
 import { useAuth } from '@/context/AuthContext'
 import api from '@/services/api'
+import { SystemNoticePage } from './SystemNoticePage'
 import toast from 'react-hot-toast'
 
 export function RegisterPage() {
+  return <SystemNoticePage />
+
   const navigate = useNavigate()
   const { login } = useAuth()
   const [formData, setFormData] = useState({
@@ -21,6 +24,7 @@ export function RegisterPage() {
     password: '',
     confirmPassword: '',
   })
+
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [isRegistered, setIsRegistered] = useState(false)

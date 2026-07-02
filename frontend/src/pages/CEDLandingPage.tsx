@@ -23,7 +23,7 @@ const FACILITATORS = [
   { name: 'Timothy', title: 'Fashion & Design', bio: "Passionate about sustainable fashion and ethical design practices.", quote: 'Sustainability is not a trend; it\'s a responsibility.', img: 'facilitator_amina_bello.png' },
   { name: 'Dr. Simeon Okonkwo', title: 'Web Development', bio: 'Specializes in web development and user experience design.', quote: 'All code is poetry, but good code is poetry that works.', img: 'facilitator_david_okafor.png' },
   { name: 'Boluwatife Elijah', title: 'Graphic Design Mentor', bio: 'Brand designer for 50+ Nigerian startups. Adobe Certified Expert.', quote: 'Design is thinking made visual.', img: 'facilitator_fatima_yusuf.png' },
-  { name: 'Dr. Adeniran Lateef Ariyo', title: 'Centre Director', bio: 'PhD in Entrepreneurship Education.', quote: 'We turn ambition into ability.', img: 'director_james_adeyemi.png' },
+  { name: 'Prof. Adeniran Lateef Ariyo', title: 'Centre Director', bio: 'PhD in Entrepreneurship Education.', quote: 'We turn ambition into ability.', img: 'director_james_adeyemi.png' },
 ];
 
 const GALLERY = [
@@ -462,7 +462,7 @@ const StorySection: React.FC = () => {
             <div style={{ borderRadius: 16, overflow: 'hidden', boxShadow: '0 24px 64px rgba(0,102,51,0.13)' }}>
               <img
                 src="director_james_adeyemi_portrait.png"
-                alt="Dr. Adeniran Lateef Ariyo — CED Director"
+                alt="Prof. Adeniran Lateef Ariyo — CED Director"
                 style={{ width: '100%', height: 480, objectFit: 'cover', display: 'block' }}
               />
               <div style={{
@@ -473,7 +473,7 @@ const StorySection: React.FC = () => {
                 <p style={{ fontFamily: "'Playfair Display', serif", fontSize: 20, color: 'white', fontStyle: 'italic', lineHeight: 1.5, marginBottom: 10 }}>
                   &ldquo;We turn ambition into ability.&rdquo;
                 </p>
-                <span style={{ color: GOLD, fontSize: 12, fontWeight: 700 }}>— Dr. Adeniran Lateef Ariyo, Centre Director</span>
+                <span style={{ color: GOLD, fontSize: 12, fontWeight: 700 }}>— Prof. Adeniran Lateef Ariyo, Centre Director</span>
               </div>
             </div>
             <div style={{
@@ -1230,7 +1230,7 @@ const RegisterSection: React.FC = () => {
             </div>
 
             <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-              <a href="/student/register" style={{
+              <a href="/system-notice" style={{
                 display: 'inline-flex', alignItems: 'center', gap: 10,
                 background: `linear-gradient(135deg, ${GOLD}, #f0d070)`,
                 color: '#1a1a1a', padding: '15px 36px', borderRadius: 8,
@@ -1247,7 +1247,7 @@ const RegisterSection: React.FC = () => {
 
             <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.35)', marginTop: 16 }}>
               Already registered?{' '}
-              <a href="/login" style={{ color: GOLD, textDecoration: 'none', fontWeight: 600 }}>Log in here</a>
+              <a href="/system-notice" style={{ color: GOLD, textDecoration: 'none', fontWeight: 600 }}>Log in here</a>
             </p>
           </div>
 
@@ -1367,7 +1367,7 @@ const Footer: React.FC = () => (
           © 2026 Centre for Entrepreneurship Development, University of Abuja.
         </div>
         <div style={{ display: 'flex', gap: 20 }}>
-          {[{ l: 'Staff Login', h: '/login' }, { l: 'Privacy Policy', h: '/privacy' }].map(({ l, h }) => (
+          {[{ l: 'Staff Login', h: '/system-notice' }, { l: 'Privacy Policy', h: '/privacy' }].map(({ l, h }) => (
             <a key={l} href={h} style={{ color: 'rgba(255,255,255,0.25)', fontSize: 12, textDecoration: 'none', transition: 'color 0.2s' }}
               onMouseEnter={e => { (e.target as HTMLElement).style.color = GOLD; }}
               onMouseLeave={e => { (e.target as HTMLElement).style.color = 'rgba(255,255,255,0.25)'; }}

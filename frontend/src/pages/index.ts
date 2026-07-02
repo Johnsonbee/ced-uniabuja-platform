@@ -2,7 +2,9 @@
 export { HomePage } from './HomePage'
 export { LoginPage } from './LoginPage'
 export { RegisterPage } from './RegisterPage'
+export { SystemNoticePage } from './SystemNoticePage'
 export { UnauthorizedPage } from './UnauthorizedPage'
+
 
 // Student pages
 export { StudentDashboard } from './student/StudentDashboard'

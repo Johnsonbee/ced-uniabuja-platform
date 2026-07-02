@@ -73,12 +73,12 @@ export function HomePage() {
                 Master vocational skills that open doors to self-reliance and success.
               </p>
               <div className="flex flex-wrap gap-4 mt-8">
-                <Link to="/register">
+                <Link to="/system-notice">
                   <Button size="lg" rightIcon={<ArrowRight className="w-4 h-4" />}>
                     Get Started
                   </Button>
                 </Link>
-                <Link to="/login">
+                <Link to="/system-notice">
                   <Button variant="outline" size="lg">
                     Sign In
                   </Button>
@@ -176,7 +176,7 @@ export function HomePage() {
               <p className="text-ced-200 max-w-xl mx-auto mb-8">
                 Join thousands of students who have transformed their careers through CED vocational training programs.
               </p>
-              <Link to="/register">
+              <Link to="/system-notice">
                 <Button size="lg" className="bg-white text-ced-900 hover:bg-gray-100">
                   Register Now
                 </Button>

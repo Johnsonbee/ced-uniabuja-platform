@@ -9,9 +9,12 @@ import { Alert } from '@/components/ui/Alert'
 import { GraduationCap, Eye, EyeOff, Mail, Hash } from 'lucide-react'
 import { validateMatricNumber } from '@/utils/format'
 import { Logo } from '@/components/ui/Logo'
+import { SystemNoticePage } from './SystemNoticePage'
 import toast from 'react-hot-toast'
 
 export function LoginPage() {
+  return <SystemNoticePage />
+
   const { login } = useAuth()
   const navigate = useNavigate()
   useAuthRedirect()
@@ -21,6 +24,7 @@ export function LoginPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
   const [loginType, setLoginType] = useState<'student' | 'staff'>('student')
+
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
