@@ -23,7 +23,6 @@ const FACILITATORS = [
   { name: 'Timothy', title: 'Fashion & Design', bio: "Passionate about sustainable fashion and ethical design practices.", quote: 'Sustainability is not a trend; it\'s a responsibility.', img: 'facilitator_amina_bello.png' },
   { name: 'Dr. Simeon Okonkwo', title: 'Web Development', bio: 'Specializes in web development and user experience design.', quote: 'All code is poetry, but good code is poetry that works.', img: 'facilitator_david_okafor.png' },
   { name: 'Boluwatife Elijah', title: 'Graphic Design Mentor', bio: 'Brand designer for 50+ Nigerian startups. Adobe Certified Expert.', quote: 'Design is thinking made visual.', img: 'facilitator_fatima_yusuf.png' },
-  { name: 'Prof. Adeniran Lateef Ariyo', title: 'Centre Director', bio: 'PhD in Entrepreneurship Education.', quote: 'We turn ambition into ability.', img: 'director_james_adeyemi.png' },
 ];
 
 const GALLERY = [
@@ -41,7 +40,7 @@ const EVENTS = [
   { type: 'upcoming', date: '28 JUN', title: 'Digital Skills Bootcamp 2026', desc: 'Intensive 3-day workshop covering web dev, data analytics, and AI basics.', location: 'CED Main Hall, UniAbuja', color: '#006633' },
   { type: 'past', date: '15 MAY', title: 'Fashion Exhibition 2026', desc: 'Student collections showcased to industry buyers and investors.', img: 'event_fashion_exhibition_2026.png' },
   { type: 'upcoming', date: '10 JUL', title: 'Entrepreneurship Pitch Day', desc: 'Students pitch business ideas to a panel of angel investors.', location: 'University Auditorium', color: '#D4AF37' },
-  { type: 'past', date: '20 MAR', title: 'CES Tech Fair', desc: 'Annual technology showcase featuring student-built projects.', img: 'event_tech_fair_2026.png' },
+  { type: 'past', date: '20 MAR', title: 'CES Tech Fair', desc: 'Annual technology showcase featuring student-built projects.', img: 'event_tech_fair_2026.jpg' },
 ];
 
 const TESTIMONIALS = [
@@ -117,8 +116,8 @@ const GlobalStyles = () => (
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; background: ${CREAM}; color: #1a1a1a; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    html { scroll-behavior: smooth; width: 100%; max-width: 100vw; overflow-x: hidden; }
+    body { font-family: 'Inter', sans-serif; background: ${CREAM}; color: #1a1a1a; width: 100%; max-width: 100vw; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #f0f0f0; }
@@ -231,7 +230,30 @@ const Navbar: React.FC = () => {
             ))}
           </div>
 
-          <a href="#register" className="ced-desktop-register" style={{
+          <a href="/system-notice" className="ced-desktop-login" style={{
+            marginLeft: 8,
+            border: `1.5px solid ${scrolled ? PRIMARY : 'rgba(255,255,255,0.45)'}`,
+            color: scrolled ? '#444' : 'white', padding: '8px 20px', borderRadius: 8,
+            fontWeight: 700, fontSize: 13, textDecoration: 'none',
+            transition: 'all 0.2s', display: 'inline-block',
+          }}
+          onMouseEnter={e => {
+            const el = e.currentTarget as HTMLElement;
+            el.style.background = scrolled ? 'rgba(0,102,51,0.07)' : 'rgba(255,255,255,0.12)';
+            el.style.borderColor = scrolled ? PRIMARY : 'rgba(255,255,255,0.7)';
+            el.style.color = scrolled ? PRIMARY : 'white';
+          }}
+          onMouseLeave={e => {
+            const el = e.currentTarget as HTMLElement;
+            el.style.background = 'transparent';
+            el.style.borderColor = scrolled ? 'rgba(0,0,0,0.15)' : 'rgba(255,255,255,0.45)';
+            el.style.color = scrolled ? '#444' : 'white';
+          }}
+          >
+            Login
+          </a>
+
+          <a href="/system-notice" className="ced-desktop-register" style={{
             marginLeft: 8,
             background: `linear-gradient(135deg, ${GOLD}, #c9a030)`,
             color: '#1a1a1a', padding: '9px 22px', borderRadius: 8,
@@ -267,7 +289,7 @@ const Navbar: React.FC = () => {
       <div style={{
         position: 'fixed', inset: 0, zIndex: 999,
         background: `rgba(0,50,25,0.97)`, backdropFilter: 'blur(16px)',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 28,
+        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20,
         opacity: mobileOpen ? 1 : 0,
         pointerEvents: mobileOpen ? 'all' : 'none',
         transition: 'opacity 0.3s ease',
@@ -277,9 +299,20 @@ const Navbar: React.FC = () => {
             color: 'white', textDecoration: 'none', fontSize: 26, fontWeight: 600, letterSpacing: '-0.5px',
           }}>{l}</a>
         ))}
-        <a href="#register" onClick={() => setMobileOpen(false)} style={{
+        <a href="/system-notice" onClick={() => setMobileOpen(false)} style={{
+          border: '1.5px solid rgba(255,255,255,0.45)', color: 'white', padding: '13px 36px',
+          borderRadius: 8, fontWeight: 700, fontSize: 16, textDecoration: 'none', marginTop: 12,
+          width: '220px', textAlign: 'center', transition: 'all 0.2s',
+        }}
+        onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.1)'; }}
+        onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'transparent'; }}
+        >
+          Login
+        </a>
+        <a href="/system-notice" onClick={() => setMobileOpen(false)} style={{
           background: GOLD, color: '#1a1a1a', padding: '13px 36px',
-          borderRadius: 8, fontWeight: 700, fontSize: 16, textDecoration: 'none', marginTop: 8,
+          borderRadius: 8, fontWeight: 700, fontSize: 16, textDecoration: 'none',
+          width: '220px', textAlign: 'center',
         }}>
           Register Now
         </a>
@@ -290,6 +323,7 @@ const Navbar: React.FC = () => {
           .ced-desktop-nav { display: none !important; }
           .ced-hamburger { display: flex !important; }
           .ced-desktop-register { display: none !important; }
+          .ced-desktop-login { display: none !important; }
         }
       `}</style>
     </>
@@ -309,7 +343,7 @@ const HeroSection: React.FC = () => {
       {/* Background */}
       <div style={{ position: 'absolute', inset: 0 }}>
         <video autoPlay muted loop playsInline poster="hero_video_poster_frame.png" style={{ width: '100%', height: '100%', objectFit: 'cover' }}>
-          <source src="ced_hero_video.mp4" type="video/mp4" />
+          <source src="ced_hero_vdeo.mp4" type="video/mp4" />
         </video>
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(150deg, rgba(0,40,20,0.88) 0%, rgba(0,102,51,0.65) 60%, rgba(0,20,10,0.92) 100%)' }} />
       </div>
@@ -346,9 +380,11 @@ const HeroSection: React.FC = () => {
 
           <h1 style={{
             fontFamily: "'Playfair Display', serif",
-            fontSize: 'clamp(2.6rem, 6vw, 4.8rem)',
+            fontSize: 'clamp(1.8rem, 6vw, 4.5rem)',
             fontWeight: 700, color: 'white', lineHeight: 1.08, marginBottom: 22,
             opacity: loaded ? 1 : 0, animation: loaded ? 'fadeUp 0.75s ease forwards 0.18s' : 'none',
+            wordBreak: 'break-word',
+            overflowWrap: 'break-word',
           }}>
             Center for Enterpreneurship Development and
             <br />
@@ -384,7 +420,7 @@ const HeroSection: React.FC = () => {
             </a>
 
             {/* Secondary button */}
-            <a href="#register" className="ced-hero-btn" style={{
+            <a href="/system-notice" className="ced-hero-btn" style={{
               background: 'transparent', color: 'white',
               padding: '14px 32px', borderRadius: 8, fontWeight: 600, fontSize: 15,
               textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 8,
@@ -428,6 +464,179 @@ const HeroSection: React.FC = () => {
       }}>
         <div style={{ width: 1, height: 40, background: 'linear-gradient(to bottom, transparent, rgba(255,255,255,0.3))' }} />
         <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: 10, letterSpacing: '2px', fontWeight: 600 }}>SCROLL</span>
+      </div>
+    </section>
+  );
+};
+
+// ============================================
+// SECTION: SKILL VIDEO SHOWCASE
+// ============================================
+
+const SkillVideoSection: React.FC = () => {
+  const { ref, isInView } = useInView(0.05);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
+
+  const togglePlay = () => {
+    if (!videoRef.current) return;
+    if (isPlaying) {
+      videoRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      videoRef.current.play()
+        .then(() => setIsPlaying(true))
+        .catch(err => console.log("Playback blocked by browser:", err));
+    }
+  };
+
+  const toggleMute = () => {
+    if (!videoRef.current) return;
+    videoRef.current.muted = !isMuted;
+    setIsMuted(!isMuted);
+  };
+
+  const handleTimeUpdate = () => {
+    if (!videoRef.current) return;
+    setCurrentTime(videoRef.current.currentTime);
+    if (videoRef.current.duration) {
+      setProgress((videoRef.current.currentTime / videoRef.current.duration) * 100);
+    }
+  };
+
+  const handleLoadedMetadata = () => {
+    if (!videoRef.current) return;
+    setDuration(videoRef.current.duration);
+  };
+
+  const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!videoRef.current) return;
+    const seekTime = (Number(e.target.value) / 100) * duration;
+    videoRef.current.currentTime = seekTime;
+    setProgress(Number(e.target.value));
+  };
+
+  const formatTime = (time: number) => {
+    if (isNaN(time)) return '0:00';
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60);
+    return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+  };
+
+  return (
+    <section id="skill-video" ref={ref} style={{ padding: '96px 24px', background: '#fff', position: 'relative', overflow: 'hidden' }}>
+      <div style={{ maxWidth: 1320, margin: '0 auto' }}>
+        {/* Header */}
+        <div style={{
+          textAlign: 'center', marginBottom: 48,
+          opacity: isInView ? 1 : 0, animation: isInView ? 'fadeUp 0.75s ease forwards' : 'none',
+        }}>
+          <Eyebrow>CED in Action</Eyebrow>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 700, color: '#1a1a1a', marginBottom: 14 }}>
+            Experience the <span style={{ color: PRIMARY }}>Training Firsthand</span>
+          </h2>
+          <p style={{ fontSize: 16, color: '#666', maxWidth: 540, margin: '0 auto', lineHeight: 1.75 }}>
+            Watch how our students master vocational programs and build practical careers.
+          </p>
+        </div>
+
+        {/* Video Player Container */}
+        <div style={{
+          maxWidth: 1000, margin: '0 auto', position: 'relative',
+          borderRadius: 20, overflow: 'hidden', background: '#000',
+          boxShadow: '0 25px 60px rgba(0,102,51,0.15)',
+          border: '1px solid rgba(0,102,51,0.1)',
+          opacity: isInView ? 1 : 0, animation: isInView ? 'scaleUp 0.75s ease forwards 0.15s' : 'none',
+        }}
+        className="group"
+        >
+          <video
+            ref={videoRef}
+            src="ced_skill_video.mp4"
+            loop
+            onClick={togglePlay}
+            onTimeUpdate={handleTimeUpdate}
+            onLoadedMetadata={handleLoadedMetadata}
+            style={{ width: '100%', height: 'auto', display: 'block', cursor: 'pointer' }}
+          />
+
+          {/* Large Overlay Play Button when paused */}
+          {!isPlaying && (
+            <button
+              onClick={togglePlay}
+              style={{
+                position: 'absolute', inset: 0, margin: 'auto',
+                width: 80, height: 80, borderRadius: '50%',
+                background: `linear-gradient(135deg, ${GOLD}, #c9a030)`,
+                border: 'none', cursor: 'pointer',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                boxShadow: '0 8px 30px rgba(212,175,55,0.4)',
+                transition: 'all 0.3s ease', zIndex: 3,
+                paddingLeft: 4,
+              }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(1.1)'; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'scale(1)'; }}
+            >
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="#1a1a1a"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          )}
+
+          {/* Custom Controls Bar */}
+          <div style={{
+            position: 'absolute', bottom: 0, left: 0, right: 0,
+            background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 70%, transparent 100%)',
+            padding: '24px 20px 16px', display: 'flex', flexDirection: 'column', gap: 12,
+            transition: 'opacity 0.3s ease', zIndex: 2,
+          }}>
+            {/* Seek Bar */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <span style={{ color: 'rgba(255,255,255,0.8)', fontSize: 12, fontFamily: 'monospace' }}>{formatTime(currentTime)}</span>
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={progress}
+                onChange={handleSeek}
+                style={{
+                  flex: 1, height: 4, borderRadius: 2, outline: 'none', cursor: 'pointer',
+                  accentColor: GOLD, background: 'rgba(255,255,255,0.2)',
+                }}
+              />
+              <span style={{ color: 'rgba(255,255,255,0.8)', fontSize: 12, fontFamily: 'monospace' }}>{formatTime(duration)}</span>
+            </div>
+
+            {/* Buttons Row */}
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                <button
+                  onClick={togglePlay}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'white', padding: 4 }}
+                >
+                  {isPlaying ? (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                  ) : (
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  )}
+                </button>
+              </div>
+
+              <button
+                onClick={toggleMute}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'white', padding: 4, display: 'flex', alignItems: 'center' }}
+              >
+                {isMuted ? (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>
+                ) : (
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -797,11 +1006,13 @@ const SkillsSection: React.FC = () => {
         <div style={{ overflow: 'hidden', position: 'relative' }}>
           <div
             ref={trackRef}
+            className="skills-slider-track"
             style={{
               display: 'flex',
               gap: GAP,
-              // Mobile: offset so card is centered (32px side padding assumed)
-              transform: `translateX(calc(-${activeIndex} * ${CARD_STEP}px))`,
+              ['--active-index' as any]: activeIndex,
+              ['--card-step' as any]: `${CARD_STEP}px`,
+              transform: `translateX(calc(-1 * var(--active-index) * var(--card-step)))`,
               transition: animated ? 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)' : 'none',
               willChange: 'transform',
             }}
@@ -839,7 +1050,7 @@ const SkillsSection: React.FC = () => {
                 <div style={{ padding: '20px 22px 24px' }}>
                   <h3 style={{ fontSize: 17, fontWeight: 700, color: '#1a1a1a', marginBottom: 6, letterSpacing: '-0.2px' }}>{skill.name}</h3>
                   <p style={{ fontSize: 13, color: '#777', lineHeight: 1.6, marginBottom: 16 }}>{skill.tagline}</p>
-                  <a href="#register" style={{
+                  <a href="/system-notice" style={{
                     display: 'inline-flex', alignItems: 'center', gap: 6,
                     color: PRIMARY, fontSize: 13, fontWeight: 700, textDecoration: 'none',
                     borderBottom: `1.5px solid ${PRIMARY}`, paddingBottom: 1,
@@ -886,13 +1097,13 @@ const SkillsSection: React.FC = () => {
       </div>
 
       <style>{`
-        @media (max-width: 1024px) {
-          /* 2 cards visible */
-        }
         @media (max-width: 640px) {
-          /* Center single card: indent by (viewport - card) / 2 */
-          #programs .skills-track {
-            padding-left: calc((100vw - 320px) / 2) !important;
+          .skills-slider-track {
+            --card-step: 304px !important;
+          }
+          .skills-slider-track > div {
+            min-width: 280px !important;
+            flex: 0 0 280px !important;
           }
         }
       `}</style>
@@ -1127,7 +1338,7 @@ const EventsSection: React.FC = () => {
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#999" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
                       <span style={{ fontSize: 12, color: '#999' }}>{ev.location}</span>
                     </div>
-                    <a href="#register" style={{
+                    <a href="/system-notice" style={{
                       display: 'inline-block', background: PRIMARY, color: 'white',
                       padding: '9px 22px', borderRadius: 8, fontWeight: 600, fontSize: 13, textDecoration: 'none',
                       transition: 'background 0.2s',
@@ -1201,9 +1412,11 @@ const RegisterSection: React.FC = () => {
           {/* Left */}
           <div style={{ opacity: isInView ? 1 : 0, animation: isInView ? 'slideLeft 0.75s ease forwards' : 'none' }}>
             <Eyebrow light>Your Future Starts Here</Eyebrow>
-            <h2 style={{
-              fontFamily: "'Playfair Display', serif", fontSize: 'clamp(2.4rem, 5vw, 3.8rem)',
+             <h2 style={{
+              fontFamily: "'Playfair Display', serif", fontSize: 'clamp(1.8rem, 5vw, 3.5rem)',
               fontWeight: 700, color: 'white', lineHeight: 1.1, marginBottom: 20,
+              wordBreak: 'break-word',
+              overflowWrap: 'break-word',
             }}>
               Ready to build<br />your <span style={{ color: GOLD }}>future</span>?
             </h2>
@@ -1405,7 +1618,7 @@ const MobileStyles = () => (
       .ced-story-top { grid-template-columns: 1fr !important; }
 
       /* Skills */
-      .skills-track > div { min-width: 280px !important; }
+      .skills-slider-track > div { min-width: 280px !important; }
 
       /* Gallery */
       .ced-gallery-grid {
@@ -1434,6 +1647,7 @@ const CEDLandingPage: React.FC = () => (
     <MobileStyles />
     <Navbar />
     <HeroSection />
+    <SkillVideoSection />
     <StorySection />
     <SkillsSection />
     <TeamSection />
